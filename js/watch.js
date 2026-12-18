@@ -19,14 +19,14 @@
     /* Carrure + cornes intégrées + tube de couronne */
     {
       const p = part('caseMiddle', {
-        name: 'Carrure', sub: 'habillage', ex: 0, anchor: new T.Vector3(21.2, 0, -13),
+        name: 'Carrure', sub: 'habillage', ex: 0, anchor: new T.Vector3(19.2, 0, -13),
         desc: "Le corps du boîtier tonneau en acier, avec ses attaches intégrées pour le bracelet de 22 mm.",
       });
-      const s = new T.Shape(octo(21.0, 21.0, 7.0));
+      const s = new T.Shape(octo(19.0, 19.0, 7.0));
       s.holes.push(new T.Path(G.circlePts([0, 0], 16.25, 120)));
       p.add(mesh(G.extrude(s, -4.6, 3.9, { bevel: 0.35, bevelSeg: 2 }), [M.caseBrushed, M.casePolished]));
       for (const sg of [1, -1]) {
-        const lug = G.hull([[-10.6, sg * 20.0, 0.9], [10.6, sg * 20.0, 0.9], [-10.6, sg * 23.6, 0.9], [10.6, sg * 23.6, 0.9]], 12);
+        const lug = G.hull([[-10.6, sg * 18.0, 0.9], [10.6, sg * 18.0, 0.9], [-10.6, sg * 21.6, 0.9], [10.6, sg * 21.6, 0.9]], 12);
         p.add(mesh(G.extrude(new T.Shape(lug), -3.4, 3.3, { bevel: 0.3, bevelSeg: 2 }), [M.caseBrushed, M.casePolished]));
       }
       const tube = mesh(new T.CylinderGeometry(1.55, 1.55, 1.6, 28), M.casePolished);
@@ -41,12 +41,12 @@
         name: 'Lunette', sub: 'habillage', ex: -5.3 * S, anchor: new T.Vector3(-14.5, -6.4, -14.5),
         desc: 'Lunette octogonale au dessus brossé et au chanfrein poli, tenue par quatre vis apparentes.',
       });
-      const s = new T.Shape(octo(20.5, 20.5, 6.9));
+      const s = new T.Shape(octo(18.5, 18.5, 6.9));
       s.holes.push(new T.Path(G.circlePts([0, 0], 17.25, 140)));
       p.add(mesh(G.extrude(s, -6.4, -4.6, { bevel: 0.55, bevelSeg: 3 }), [M.caseBrushed, M.casePolished]));
       for (let k = 0; k < 4; k++) {
-        const a = (45 + 90 * k) * deg, c = [18.7 * Math.cos(a), 18.7 * Math.sin(a)];
-        p.add(G.screw(c, -6.4, 0.85, -1, M.casePolished));
+        const a = (45 + 90 * k) * deg, c = [19.3 * Math.cos(a), 19.3 * Math.sin(a)];
+        p.add(G.screw(c, -6.4, 0.85, -1, M.casePolished, a + Math.PI / 2)); // fente tangente au cercle des vis
       }
     }
 
@@ -106,9 +106,9 @@
     {
       const p = part('caseback', {
         name: 'Fond transparent', sub: 'habillage', ex: 7.6 * S, anchor: new T.Vector3(13, 5.5, 8),
-        desc: 'Fond vissé avec hublot : il laisse voir la masse oscillante et les ponts du calibre.',
+        desc: 'Fond vissé avec hublot : il laisse voir la masse oscillante et les ponts du mouvement.',
       });
-      const s = new T.Shape(octo(19.8, 19.8, 6.6));
+      const s = new T.Shape(octo(17.8, 17.8, 6.6));
       s.holes.push(new T.Path(G.circlePts([0, 0], 13.0, 120)));
       p.add(mesh(G.extrude(s, 3.9, 5.4, { bevel: 0.45, bevelSeg: 2 }), [M.caseBrushed, M.casePolished]));
       p.add(mesh(G.extrude(G.annulus(0, 13.2, [0, 0], 96), 4.5, 5.05, { bevel: 0.08 }), M.glass), { cast: false });
@@ -120,7 +120,7 @@
         name: 'Bracelet acier 22 mm', sub: 'habillage', ex: 0, anchor: new T.Vector3(0, 40.5, 0),
         desc: 'Bracelet acier aux maillons brossés et polis, intégré au boîtier.',
       });
-      const pts = [[-24.4, 0.2], [-29.3, 4.2], [-31.8, 14], [-29.2, 26.5], [-18.5, 36.6], [0, 40.6], [18.5, 36.6], [29.2, 26.5], [31.8, 14], [29.3, 4.2], [24.4, 0.2]];
+      const pts = [[-22.4, 0.2], [-27.3, 4.2], [-31.8, 14], [-29.2, 26.5], [-18.5, 36.6], [0, 40.6], [18.5, 36.6], [29.2, 26.5], [31.8, 14], [27.3, 4.2], [22.4, 0.2]];
       const curve = new T.CatmullRomCurve3(pts.map(([z, y]) => new T.Vector3(0, y, z)), false, 'centripetal');
       const len = curve.getLength(), pitch = 6.95, n = Math.floor(len / pitch);
       const cGeo = new T.RoundedBoxGeometry(12.2, 3.0, pitch - 0.35, 2, 0.6);

@@ -154,14 +154,14 @@
   };
 
   /* ---------- Petites pièces ---------- */
-  G.screw = function (c, y, r = 0.62, up = 1, mat) {
+  G.screw = function (c, y, r = 0.62, up = 1, mat, slotAng) {
     const g = new T.Group();
     const h = 0.22;
     const head = new T.Mesh(new T.CylinderGeometry(r * 0.92, r, h, 24), mat || W.M.blued);
     head.position.set(c[0], y + up * h / 2, -c[1]);
     const slot = new T.Mesh(new T.BoxGeometry(r * 1.85, 0.06, r * 0.26), W.M.slot);
     slot.position.set(c[0], y + up * (h + 0.005), -c[1]);
-    slot.rotation.y = (c[0] * 7.3 + c[1] * 3.1) % Math.PI;
+    slot.rotation.y = slotAng ?? (c[0] * 7.3 + c[1] * 3.1) % Math.PI;
     g.add(head, slot);
     return g;
   };

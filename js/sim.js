@@ -1,4 +1,4 @@
-/* Simulation cinématique du calibre.
+/* Simulation cinématique du mouvement.
    - Le balancier oscille : θ = A·sin ψ, avec ψ qui avance à 2π·f (f = 3 Hz, raquette comprise).
    - L'ancre suit la cheville par géométrie pure (fourchette), bornée par ses butées.
    - La roue d'échappement avance de 12° par alternance selon la phase de l'ancre :

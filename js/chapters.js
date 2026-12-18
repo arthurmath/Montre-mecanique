@@ -46,32 +46,31 @@
 <h2>Une montre, un oscillateur</h2>
 <p class="lede">Une montre mécanique est un oscillateur harmonique entretenu.</p>
 <p>Un ressort stocke de l'énergie, un oscillateur bat à fréquence fixe, et un mécanisme distribue cette énergie par petites impulsions régulières. Le tout se décompose en cinq sous-systèmes, que l'on va démonter un par un.</p>
-<p>Le modèle s'inspire de la Copilote 308G161 de Pierre Lannier et de son calibre Seagull TY2809. C'est une reconstitution pédagogique : formes et nombres de dents sont simplifiés, les vitesses et la fréquence sont celles du vrai calibre.</p>
+<p>Le modèle s'inspire de la Copilote 308G161 de Pierre Lannier et de son mouvement Seagull TY2809.</p>
 <div class="specs">
   <div><b>43 mm</b><span>boîtier tonneau acier</span></div>
   <div><b>Squelette</b><span>cadran bleu soleillé</span></div>
-  <div><b>TY2809</b><span>calibre automatique Seagull</span></div>
+  <div><b>TY2809</b><span>mouvement automatique Seagull</span></div>
   <div><b>42 h</b><span>réserve de marche</span></div>
 </div>
 <p class="hint">Faites pivoter la montre à la souris : les aiguilles donnent l'heure réelle. Tournez la couronne en glissant dessus de bas en haut, ou maintenez « Remonter ».</p>
 ${subsList}`,
       },
       {
-        id: 'calibre', nav: 'Le calibre', flip: 0, explode: 0, speed: 1,
+        id: 'mouvement', nav: 'Le mouvement', flip: 0, explode: 0, speed: 1,
         cam: { pos: [-10, 70, 40], target: [-5, 1.5, 1.5] },
         show: { case: 0, bracelet: 0, dial: 0, auto: 1 },
         labels: ['rotor', 'balance', 'cock', 'ratchet', 'trainBridge', 'crown'],
         html: `
-<h2>Le calibre Seagull TY2809</h2>
+<h2>Le mouvement Seagull TY2809</h2>
 <p class="lede">On retourne la montre et on retire la boîte.</p>
-<p>Côté fond apparaissent les ponts sablés aux vis bleuies, le balancier doré sous son coq et la masse oscillante squelettée. Ce calibre automatique de Tianjin Seagull est ajouré : on voit son fonctionnement des deux côtés.</p>
+<p>Côté fond apparaissent les ponts sablés aux vis bleuies, le balancier doré sous son coq et la masse oscillante squelettée. Ce mouvement automatique de Tianjin Seagull est ajouré : on voit son fonctionnement des deux côtés.</p>
 <div class="specs">
   <div><b>30,95 mm</b><span>diamètre</span></div>
   <div><b>≈ 4,7 mm</b><span>épaisseur</span></div>
   <div><b>21 rubis</b><span>pivots et palettes</span></div>
   <div><b>21 600 A/h</b><span>3 Hz, 6 « tic » par seconde</span></div>
 </div>
-<p>La masse oscillante est montrée mais pas encore animée : dans cette version, on remonte la montre uniquement à la couronne.</p>
 ${subsList}`,
       },
       {
@@ -126,7 +125,7 @@ ${subsList}`,
 </div>
 <p>Le barillet fait environ un tour toutes les 7 à 8 heures, alors que la roue d'échappement en fait plusieurs par minute. Si rien ne la freinait, cette chaîne se dérouerait en quelques secondes.</p>
 <div class="ctl"><button class="btn primary" id="anchor-btn">Retirer l'ancre</button><span id="anchor-msg"></span></div>
-<p class="hint">Passez en ×3600 pour voir tourner le barillet lui-même. Les nombres de dents sont ceux de ce modèle : ils donnent les vraies vitesses, sans être relevés sur le calibre.</p>`,
+<p class="hint">Passez en ×3600 pour voir tourner le barillet lui-même. Les nombres de dents sont ceux de ce modèle : ils donnent les vraies vitesses, sans être relevés sur le mouvement.</p>`,
       },
       {
         id: 'echappement', sub: 'echappement', nav: 'Échappement', flip: 0, explode: 0, speed: 0.025,
@@ -165,7 +164,6 @@ ${subsList}`,
 <p>Un anneau lesté, le <strong>balancier</strong>, est relié à un ressort <strong>spiral</strong> très fin. C'est un oscillateur de torsion classique. Une fréquence courante est 28 800 alternances par heure, soit 4 Hz ; le TY2809 bat à 21 600 alternances par heure, soit 3 Hz.</p>
 <div class="formula">T = 2π √(I / k)<small>I : inertie du balancier · k : raideur du spiral</small></div>
 <p>On peut le voir comme une boucle de rétroaction : le balancier impose le rythme à l'ancre, et l'ancre lui rend juste assez d'énergie pour qu'il ne s'amortisse pas.</p>
-${loopSVG}
 <div class="ctl">
   <label>Raquette (longueur active du spiral)
     <input type="range" id="rate" min="-1" max="1" step="0.01" value="0">

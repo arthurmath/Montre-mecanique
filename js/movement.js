@@ -1,4 +1,4 @@
-/* Le calibre : platine squelette, barillet, remontoir, rouage, échappement à ancre suisse,
+/* Le mouvement : platine squelette, barillet, remontoir, rouage, échappement à ancre suisse,
    balancier-spiral, ponts, automatique et minuterie. Chaque pièce est une W.Part (registre),
    les pièces tournantes ont un groupe « rot » animé par la simulation. */
 (function (W) {
@@ -95,7 +95,7 @@
     {
       const p = part('barrelCover', {
         name: 'Couvercle de barillet', sub: 'energie', ex: 1.7 * S, anchor: anc(4.8, 60, 1.8),
-        desc: 'Couvercle du tambour, ajouré sur ce calibre squelette : on voit le ressort travailler.',
+        desc: 'Couvercle du tambour, ajouré sur ce mouvement squelette : on voit le ressort travailler.',
       }, L.BAR);
       const s = new T.Shape(G.circlePts([0, 0], 5.45, 120));
       s.holes.push(...G.spokeHoles(4.75, 1.3, 5, 0.7, 0.3));

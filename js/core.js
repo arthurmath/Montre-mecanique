@@ -1,4 +1,4 @@
-/* Anatomie d'une montre mécanique — noyau : utilitaires, sous-systèmes, cotes du calibre, registre des pièces.
+/* Anatomie d'une montre mécanique — noyau : utilitaires, sous-systèmes, cotes du mouvement, registre des pièces.
    Unité : le millimètre. Repère du mouvement : +Y vers le fond (côté ponts), -Y vers le cadran.
    Les plans sont dessinés « vus côté ponts » en coordonnées 2D (xs, ys) avec xs = x et ys = -z :
    ys pointe vers 12 h, la couronne (3 h) est du côté -x. */
@@ -35,7 +35,7 @@ window.W = window.W || {};
     habillage:   { name: 'Habillage', long: 'Boîte, cadran et bracelet', color: '#e7ecf4' },
   };
 
-  /* ---------- Cotes du calibre TY2809 (modèle pédagogique) ---------- */
+  /* ---------- Cotes du mouvement TY2809 (modèle pédagogique) ---------- */
   const L = W.L = {};
   L.R = 15.45;                                   // Ø 30,9 mm
   L.Z = {
@@ -91,7 +91,7 @@ window.W = window.W || {};
   L.reserveH = 42;                                // réserve de marche annoncée
   L.barrelH = 7.5;                                // période du barillet (h)
   L.Nwind = L.reserveH / L.barrelH;               // tours de barillet sur toute la réserve (5,6)
-  L.crownX = -22.4;                               // face intérieure de la couronne
+  L.crownX = -20.4;                               // face intérieure de la couronne
   L.S = 3.8;                                      // pas d'écartement de la vue éclatée (mm)
 
   // Hauteurs [bas, haut] le long de l'axe (Y)
