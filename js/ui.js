@@ -86,7 +86,6 @@
     readouts() {
       const s = this.A.sim;
       $('#r-time').textContent = s.timeString();
-      $('#r-freq').textContent = `${fr(s.F0 * (1 + s.rate), Math.abs(s.rate) > 1e-6 ? 4 : 0)} Hz`;
       $('#r-amp').textContent = !s.anchorIn ? 'ancre retirée' : s.mode === 'run' ? `${fr(s.A / deg)}°` : 'arrêt';
       $('#g-fill').style.width = `${(s.w * 100).toFixed(1)}%`;
       $('#g-h').textContent = `${fr(s.reserveH())} h`;

@@ -9,7 +9,7 @@
   const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
 
   const loopSVG = `
-<svg class="loop" viewBox="0 0 360 178" role="img" aria-label="Chaîne : ressort, rouage, échappement et balancier en boucle, rouage vers minuterie et aiguilles">
+<svg class="loop" viewBox="0 0 360 178" role="img" aria-label="Chaîne : ressort, transmission, échappement et balancier en boucle, rouage vers minuterie et aiguilles">
   <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cfd9f2"/></marker></defs>
   <g stroke="#cfd9f2" stroke-width="1.6" fill="none">
     <path d="M88 34 H120" marker-end="url(#ar)"/><path d="M200 34 H232" marker-end="url(#ar)"/>
@@ -18,7 +18,7 @@
   </g>
   <g>
     <rect x="6" y="16" width="82" height="36" rx="9" fill="#ff8a5b"/><text x="47" y="39" text-anchor="middle" fill="#0a1636" style="fill:#0a1636">Ressort</text>
-    <rect x="120" y="16" width="80" height="36" rx="9" fill="#f2c14e"/><text x="160" y="39" text-anchor="middle" style="fill:#0a1636">Rouage</text>
+    <rect x="120" y="16" width="80" height="36" rx="9" fill="#f2c14e"/><text x="160" y="39" text-anchor="middle" style="fill:#0a1636">Transmission</text>
     <rect x="232" y="16" width="122" height="36" rx="9" fill="#ff3d7f"/><text x="293" y="39" text-anchor="middle" style="fill:#fff">Échappement</text>
     <rect x="232" y="114" width="122" height="36" rx="9" fill="#3fd6c2"/><text x="293" y="137" text-anchor="middle" style="fill:#0a1636">Balancier-spiral</text>
     <rect x="104" y="114" width="112" height="36" rx="9" fill="#8fb4ff"/><text x="160" y="137" text-anchor="middle" style="fill:#0a1636">Minuterie</text>
@@ -43,17 +43,14 @@
         show: { case: 1, bracelet: 1, dial: 1, auto: 1 },
         labels: ['crown', 'dial', 'balance', 'barrel'],
         html: `
-<h2>Une montre, un oscillateur</h2>
-<p class="lede">Une montre mécanique est un oscillateur harmonique entretenu.</p>
+<h2>Une montre est un oscillateur entretenu.</h2>
 <p>Un ressort stocke de l'énergie, un oscillateur bat à fréquence fixe, et un mécanisme distribue cette énergie par petites impulsions régulières. Le tout se décompose en cinq sous-systèmes, que l'on va démonter un par un.</p>
-<p>Le modèle s'inspire de la Copilote 308G161 de Pierre Lannier et de son mouvement Seagull TY2809.</p>
+<p>Le modèle s'inspire de la Copilote 308G161 Bleu Soleillé Squelette de Pierre Lannier.</p>
 <div class="specs">
   <div><b>43 mm</b><span>boîtier tonneau acier</span></div>
-  <div><b>Squelette</b><span>cadran bleu soleillé</span></div>
-  <div><b>TY2809</b><span>mouvement automatique Seagull</span></div>
   <div><b>42 h</b><span>réserve de marche</span></div>
 </div>
-<p class="hint">Faites pivoter la montre à la souris : les aiguilles donnent l'heure réelle. Tournez la couronne en glissant dessus de bas en haut, ou maintenez « Remonter ».</p>
+<p class="hint">Faites pivoter la montre à la souris : les aiguilles donnent l'heure réelle.</p>
 ${subsList}`,
       },
       {
@@ -63,15 +60,13 @@ ${subsList}`,
         labels: ['rotor', 'balance', 'cock', 'ratchet', 'trainBridge', 'crown'],
         html: `
 <h2>Le mouvement Seagull TY2809</h2>
-<p class="lede">On retourne la montre et on retire la boîte.</p>
 <p>Côté fond apparaissent les ponts sablés aux vis bleuies, le balancier doré sous son coq et la masse oscillante squelettée. Ce mouvement automatique de Tianjin Seagull est ajouré : on voit son fonctionnement des deux côtés.</p>
 <div class="specs">
   <div><b>30,95 mm</b><span>diamètre</span></div>
-  <div><b>≈ 4,7 mm</b><span>épaisseur</span></div>
+  <div><b>4,7 mm</b><span>épaisseur</span></div>
   <div><b>21 rubis</b><span>pivots et palettes</span></div>
-  <div><b>21 600 A/h</b><span>3 Hz, 6 « tic » par seconde</span></div>
-</div>
-${subsList}`,
+  <div><b>3 Hz</b><span>6 « tic » par seconde</span></div>
+</div>`,
       },
       {
         id: 'eclate', nav: 'Vue éclatée', flip: 0, explode: 1, speed: 1,
@@ -80,7 +75,6 @@ ${subsList}`,
         labels: 'all', axes: true,
         html: `
 <h2>Vue éclatée</h2>
-<p class="lede">Chaque étage s'écarte le long de l'axe de la montre.</p>
 <p>De haut en bas : la masse oscillante et son pont, le coq et les ponts, le spiral et le balancier, l'ancre, les roues du rouage et le barillet, la platine, puis côté cadran la minuterie, le cadran et les aiguilles.</p>
 <p>Les pointillés matérialisent les axes : chaque roue pivote entre la platine et un pont, dans des rubis qui réduisent le frottement.</p>
 <p class="hint">Réglez l'écartement avec le curseur « Éclaté ». Survolez une pièce pour la nommer, cliquez pour en savoir plus : le mécanisme continue de tourner pendant l'éclatement.</p>`,
@@ -89,9 +83,9 @@ ${subsList}`,
         id: 'energie', sub: 'energie', nav: 'Barillet', flip: 0, explode: 0, speed: 1,
         cam: { pos: plus(tBar, [-2, 50, 25]), target: tBar },
         show: { case: 0, bracelet: 0, dial: 0, auto: 0 },
-        focus: ['crown', 'stem', 'windPinion', 'slidingPinion', 'crownWheel', 'ratchet', 'click', 'barrel', 'barrelCover', 'mainspring', 'arbor'],
-        lift: { barrelCover: 5.5 }, op: { barrelCover: 0.4, ratchet: 0.22, center: 0.3 },
-        labels: ['crown', 'stem', 'crownWheel', 'ratchet', 'click', 'mainspring', 'barrel', 'barrelCover'],
+        focus: ['crown', 'stem', 'windPinion', 'slidingPinion', 'crownWheel', 'ratchet', 'click', 'barrel', 'mainspring', 'arbor'],
+        op: { barrelCover: 0, ratchet: 0.22, center: 0.3 },
+        labels: ['crown', 'stem', 'crownWheel', 'ratchet', 'click', 'mainspring', 'barrel'],
         html: `
 <h2><span class="n">①</span> Le barillet</h2>
 <p class="lede">La source d'énergie</p>
@@ -107,14 +101,14 @@ ${subsList}`,
 <p>La réserve de marche est typiquement de 40 à 80 heures : 42 h ici.</p>`,
       },
       {
-        id: 'rouage', sub: 'rouage', nav: 'Rouage', flip: 0, explode: 0, speed: 60,
+        id: 'rouage', sub: 'rouage', nav: 'Transmission', flip: 0, explode: 0, speed: 60,
         cam: { pos: [22, 46, 40], target: [0.4, 1.2, 0.6] },
         show: { case: 0, bracelet: 0, dial: 0, auto: 0 },
         focus: ['barrel', 'mainspring', 'barrelCover', 'arbor', 'center', 'third', 'fourth', 'esc'],
         labels: ['barrel', 'center', 'third', 'fourth', 'esc'],
         html: `
-<h2><span class="n">②</span> Le rouage</h2>
-<p class="lede">La transmission</p>
+<h2><span class="n">②</span> La transmission</h2>
+<p class="lede">Les rouages</p>
 <p>Une série de roues dentées et de pignons, appelée <strong>rouage de finissage</strong>, transmet le mouvement du barillet. Chaque étage multiplie la vitesse et divise le couple.</p>
 <div class="chain">
   <div class="row"><b>Barillet</b><em>1 tour / 7 h 30</em><small>75 dents → pignon de centre 10 ailes : × 7,5</small><div class="bar"><i style="width:4%"></i></div></div>
@@ -143,14 +137,14 @@ ${subsList}`,
 </ul>
 <p>L'ancre bloque la roue, puis la libère d'une dent à chaque oscillation, et la bloque à nouveau. Le « tic-tac » est le bruit de ces blocages. L'échappement remplit deux rôles opposés :</p>
 <ul>
-  <li>il découpe l'énergie du ressort en paquets discrets ;</li>
+  <li>il découpe l'énergie du ressort en paquets discrets</li>
   <li>à chaque libération, la dent de la roue glisse sur le plan incliné d'une palette et rend une petite <strong>impulsion</strong> à l'oscillateur, ce qui compense ses pertes par frottement.</li>
 </ul>
 <div class="live">
   <div><b data-live="beats">—</b><span>alternances depuis l'ouverture</span></div>
   <div><b data-live="locked">—</b><span>du temps, la roue est bloquée</span></div>
 </div>
-<p class="hint">Au ralenti ×1/40, suivez les phases affichées en haut de la vue. Activez le son pour entendre le tic-tac, puis repassez en ×1.</p>`,
+<p class="hint">Au ralenti ×1/40, suivez les phases affichées en haut de la vue. Activez le son pour entendre le tic-tac.</p>`,
       },
       {
         id: 'balancier', sub: 'balancier', nav: 'Balancier', flip: 0, explode: 0, speed: 0.2,
@@ -193,8 +187,7 @@ ${subsList}`,
   <div class="row"><b>Pignon de minuterie → roue des heures</b><em>÷ 4</em><small>10 ailes → 40 dents</small></div>
   <div class="row"><b>Total</b><em>÷ 12</em><small>1 tour par heure devient 1 tour en 12 heures</small></div>
 </div>
-<p>Au centre, trois axes concentriques : la trotteuse sur l'axe de la roue de secondes, les minutes sur la chaussée, les heures sur la roue des heures. La chaussée est montée à frottement sur la roue de centre : c'est ce qui permet de mettre la montre à l'heure sans bloquer le rouage.</p>
-<p class="hint">En ×60, l'aiguille des minutes fait un tour par minute : il en faut douze pour un tour de l'aiguille des heures.</p>`,
+<p>Au centre, trois axes concentriques : la trotteuse sur l'axe de la roue de secondes, les minutes sur la chaussée, les heures sur la roue des heures. La chaussée est montée à frottement sur la roue de centre : c'est ce qui permet de mettre la montre à l'heure sans bloquer le rouage.</p>`,
       },
       {
         id: 'synthese', nav: 'Synthèse', flip: 1, explode: 0, speed: 1,
@@ -203,16 +196,14 @@ ${subsList}`,
         labels: [],
         html: `
 <h2>Tout s'enchaîne</h2>
-<p class="lede">De la couronne aux aiguilles, une boucle entretenue.</p>
 ${loopSVG}
 <ul>
-  <li><strong>Barillet</strong> : le ressort armé fournit un couple presque constant pendant 42 h.</li>
-  <li><strong>Rouage</strong> : il multiplie la vitesse par 5 400 jusqu'à la roue d'échappement.</li>
+  <li><strong>Barillet</strong> : le ressort armé fournit un couple constant.</li>
+  <li><strong>Transmission</strong> : il multiplie la vitesse jusqu'à la roue d'échappement.</li>
   <li><strong>Échappement</strong> : il bloque et libère la roue, une demi-dent par alternance, et pousse le balancier.</li>
   <li><strong>Balancier-spiral</strong> : il bat 3 fois par seconde et fixe le rythme de tout le reste.</li>
   <li><strong>Minuterie</strong> : elle divise par 12 le tour d'heure de la roue de centre.</li>
 </ul>
-<p>Prochaine étape : le remontage automatique, où la masse oscillante remplace la couronne.</p>
 <p class="hint">Remontez à fond puis passez en ×3600 : les 42 heures de réserve défilent en 42 secondes, jusqu'à l'arrêt du balancier.</p>`,
       },
     ];

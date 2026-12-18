@@ -104,6 +104,7 @@
       balance: phys({ color: 0xe9b660, metalness: 1, roughness: 0.2 }),
       caseBrushed: phys({ color: 0xd3d8df, metalness: 1, roughness: 0.32, anisotropy: 0.75 }),
       casePolished: phys({ color: 0xe6eaef, metalness: 1, roughness: 0.06 }),
+      bezelScrew: phys({ color: 0xf2f4f7, metalness: 0.85, roughness: 0.28, emissive: 0x3a3e44 }),
       dial: phys({ color: 0xffffff, map: dialColor, metalness: 0.55, roughness: 0.34, roughnessMap: rays, anisotropy: 1, anisotropyMap: sun, clearcoat: 0.25, clearcoatRoughness: 0.12, envMapIntensity: 0.8 }),
       flange: phys({ color: 0xffffff, map: track, metalness: 0.2, roughness: 0.45 }),
       lume: phys({ color: 0xf1f4ec, metalness: 0, roughness: 0.55, emissive: 0x1a1f18 }),

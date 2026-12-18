@@ -26,7 +26,7 @@ window.W = window.W || {};
   /* ---------- Les cinq sous-systèmes (+ bâti, automatique, habillage) ---------- */
   W.SUBS = {
     energie:     { n: 1, name: 'Barillet', long: "Source d'énergie", color: '#ff8a5b' },
-    rouage:      { n: 2, name: 'Rouage', long: 'Transmission', color: '#f2c14e' },
+    rouage:      { n: 2, name: 'Transmission', long: 'Rouages', color: '#f2c14e' },
     echappement: { n: 3, name: 'Échappement', long: 'Frein régulé', color: '#ff3d7f' },
     balancier:   { n: 4, name: 'Balancier-spiral', long: 'Référence de temps', color: '#3fd6c2' },
     minuterie:   { n: 5, name: 'Minuterie', long: 'Affichage', color: '#8fb4ff' },

@@ -23,11 +23,14 @@
         desc: "Le corps du boîtier tonneau en acier, avec ses attaches intégrées pour le bracelet de 22 mm.",
       });
       const s = new T.Shape(octo(19.0, 19.0, 7.0));
-      s.holes.push(new T.Path(G.circlePts([0, 0], 16.25, 120)));
-      p.add(mesh(G.extrude(s, -4.6, 3.9, { bevel: 0.35, bevelSeg: 2 }), [M.caseBrushed, M.casePolished]));
+      // ouverture large au-dessus du cadran pour loger le réhaut incliné (16.55 → 17.3)…
+      s.holes.push(new T.Path(G.circlePts([0, 0], 17.35, 140)));
+      p.add(mesh(G.extrude(s, -3.2, 3.9, { bevel: 0.35, bevelSeg: 2 }), [M.caseBrushed, M.casePolished]));
+      // …et portée intérieure sous le cadran, qui ramène l'alésage au diamètre du mouvement
+      p.add(mesh(G.extrude(G.annulus(16.25, 17.45, [0, 0], 140), H.dial[1], 3.9), [M.caseBrushed, M.casePolished]));
       for (const sg of [1, -1]) {
         const lug = G.hull([[-10.6, sg * 18.0, 0.9], [10.6, sg * 18.0, 0.9], [-10.6, sg * 21.6, 0.9], [10.6, sg * 21.6, 0.9]], 12);
-        p.add(mesh(G.extrude(new T.Shape(lug), -3.4, 3.3, { bevel: 0.3, bevelSeg: 2 }), [M.caseBrushed, M.casePolished]));
+        p.add(mesh(G.extrude(new T.Shape(lug), -2.3, 3.3, { bevel: 0.3, bevelSeg: 2 }), [M.caseBrushed, M.casePolished]));
       }
       const tube = mesh(new T.CylinderGeometry(1.55, 1.55, 1.6, 28), M.casePolished);
       tube.geometry.rotateZ(Math.PI / 2);
@@ -38,25 +41,25 @@
     /* Lunette octogonale brossée, chanfrein poli, 4 vis */
     {
       const p = part('bezel', {
-        name: 'Lunette', sub: 'habillage', ex: -5.3 * S, anchor: new T.Vector3(-14.5, -6.4, -14.5),
+        name: 'Lunette', sub: 'habillage', ex: -5.3 * S, anchor: new T.Vector3(-14.5, -5.0, -14.5),
         desc: 'Lunette octogonale au dessus brossé et au chanfrein poli, tenue par quatre vis apparentes.',
       });
       const s = new T.Shape(octo(18.5, 18.5, 6.9));
       s.holes.push(new T.Path(G.circlePts([0, 0], 17.25, 140)));
-      p.add(mesh(G.extrude(s, -6.4, -4.6, { bevel: 0.55, bevelSeg: 3 }), [M.caseBrushed, M.casePolished]));
+      p.add(mesh(G.extrude(s, -5.0, -3.2, { bevel: 0.55, bevelSeg: 3 }), [M.caseBrushed, M.casePolished]));
       for (let k = 0; k < 4; k++) {
         const a = (45 + 90 * k) * deg, c = [19.3 * Math.cos(a), 19.3 * Math.sin(a)];
-        p.add(G.screw(c, -6.4, 0.85, -1, M.casePolished, a + Math.PI / 2)); // fente tangente au cercle des vis
+        p.add(G.screw(c, -5.0, 0.85, -1, M.bezelScrew, a + Math.PI / 2)); // fente tangente au cercle des vis
       }
     }
 
     /* Verre minéral */
     {
       const p = part('crystal', {
-        name: 'Verre minéral', sub: 'habillage', ex: -4.8 * S, anchor: new T.Vector3(8, -6.2, -8),
+        name: 'Verre minéral', sub: 'habillage', ex: -4.8 * S, anchor: new T.Vector3(8, -4.8, -8),
         desc: 'Verre minéral plat : il protège le cadran (étanchéité 50 m).',
       });
-      p.add(mesh(G.extrude(G.annulus(0, 17.4, [0, 0], 120), -6.22, -5.6, { bevel: 0.12 }), M.glass), { cast: false });
+      p.add(mesh(G.extrude(G.annulus(0, 17.4, [0, 0], 120), -4.82, -4.2, { bevel: 0.12 }), M.glass), { cast: false });
     }
 
     /* Cadran squelette : anneau bleu soleillé, index appliqués, réhaut gradué */
@@ -81,7 +84,7 @@
       edge.position.y = (H.dial[0] + H.dial[1]) / 2;
       p.add(edge);
       // réhaut incliné jusqu'à la lunette
-      const fl = new T.LatheGeometry([new T.Vector2(16.55, H.dial[0] + 0.02), new T.Vector2(17.3, -4.62)], 180);
+      const fl = new T.LatheGeometry([new T.Vector2(16.55, H.dial[0] + 0.02), new T.Vector2(17.3, -3.22)], 180);
       M.flange.side = T.DoubleSide;
       p.add(mesh(fl, M.flange));
       // index bâtons (12 h doublé)
@@ -109,9 +112,9 @@
         desc: 'Fond vissé avec hublot : il laisse voir la masse oscillante et les ponts du mouvement.',
       });
       const s = new T.Shape(octo(17.8, 17.8, 6.6));
-      s.holes.push(new T.Path(G.circlePts([0, 0], 13.0, 120)));
+      s.holes.push(new T.Path(G.circlePts([0, 0], 14.4, 120)));
       p.add(mesh(G.extrude(s, 3.9, 5.4, { bevel: 0.45, bevelSeg: 2 }), [M.caseBrushed, M.casePolished]));
-      p.add(mesh(G.extrude(G.annulus(0, 13.2, [0, 0], 96), 4.5, 5.05, { bevel: 0.08 }), M.glass), { cast: false });
+      p.add(mesh(G.extrude(G.annulus(0, 14.6, [0, 0], 96), 4.5, 5.05, { bevel: 0.08 }), M.glass), { cast: false });
     }
 
     /* Bracelet acier intégré à maillons en H */

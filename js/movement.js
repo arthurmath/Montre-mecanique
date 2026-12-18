@@ -291,7 +291,7 @@
         desc: "Petit disque sur l'axe du balancier. Sa cheville en rubis entre dans la fourchette de l'ancre : c'est là que l'oscillateur et l'échappement se touchent.",
       }, L.BAL);
       p.gamma0 = Math.atan2(L.PAL[1] - L.BAL[1], L.PAL[0] - L.BAL[0]);
-      p.add(mesh(G.extrude(G.annulus(0.14, 0.86, [0, 0], 48), 1.12, 1.22, { bevel: 0.015 }), [M.steel, M.plateEdge]));
+      p.add(mesh(G.extrude(G.annulus(0.14, 0.86, [0, 0], 48), 0.84, 0.94, { bevel: 0.015 }), [M.steel, M.plateEdge]));   // sous la cheville (symétrique par rapport à son centre) pour la laisser visible
       const pin = mesh(new T.CylinderGeometry(0.1, 0.1, 0.3, 16), M.ruby);
       pin.position.set(L.rRoller * Math.cos(p.gamma0), 1.03, -L.rRoller * Math.sin(p.gamma0));
       p.add(pin);

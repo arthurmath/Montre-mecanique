@@ -51,7 +51,13 @@
     }
 
     alphaGeom(th) { return Math.atan2(-this.rr * Math.sin(th), this.dPB - this.rr * Math.cos(th)); }
-    leverOf(th) { return clamp(this.alphaGeom(th), -this.aMax, this.aMax); }
+    // La cheville n'entraîne l'ancre que tant qu'elle est dans la fourchette (|θ| < thLift).
+    // Au-delà (arc supplémentaire, jusqu'à plus d'un demi-tour), l'ancre reste en butée :
+    // sans ce garde-fou, la projection géométrique la ferait repartir quand la cheville passe derrière l'axe.
+    leverOf(th) {
+      if (this.thLift !== undefined && Math.abs(th) >= this.thLift) return -Math.sign(th) * this.aMax;
+      return clamp(this.alphaGeom(th), -this.aMax, this.aMax);
+    }
     torque(w) { if (w <= 0) return 0; const t = 0.74 + 0.26 * w; return w < 0.06 ? t * w / 0.06 : t; }
     ampTarget() {
       if (!this.anchorIn) return 0;

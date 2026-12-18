@@ -265,7 +265,7 @@
       P.mainspring.rot.rotation.y = s.arbor + TAU * P.mainspring.spring.turns(s.w);
       P.crownWheel.rot.rotation.y = -s.arbor * cwRatio;
       P.click.rot.rotation.y = s.clickLift() * 0.16;
-      for (const id of ['crown', 'stem', 'windPinion', 'slidingPinion']) P[id].rot.rotation.x = s.crown;
+      for (const id of ['crown', 'stem', 'windPinion', 'slidingPinion']) P[id].rot.rotation.x = -s.crown;
       pallet.rot.rotation.y = pallet.beta + (s.anchorIn ? s.alpha : 0);
       P.roller.rot.rotation.y = s.thb;
       P.balance.rot.rotation.y = s.thb;
