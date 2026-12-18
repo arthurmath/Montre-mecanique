@@ -95,16 +95,16 @@ ${subsList}`,
         html: `
 <h2><span class="n">①</span> Le barillet</h2>
 <p class="lede">La source d'énergie</p>
-<p>Un ressort spiral en acier, le <strong>ressort moteur</strong>, est enroulé dans un tambour appelé <strong>barillet</strong>. Remonter la montre revient à tendre ce ressort, soit avec la couronne, soit avec une masse oscillante dans une montre automatique. En se détendant, il fait tourner le barillet avec un couple à peu près constant.</p>
+<p>Un ressort spiral en acier, le <strong>ressort moteur</strong>, est enroulé dans un tambour appelé <strong>barillet</strong>. Remonter la montre revient à comprimer ce ressort, soit avec la couronne, soit avec une masse oscillante dans une montre automatique. En se détendant, il fait tourner le barillet avec un couple à peu près constant.</p>
 <p class="hint">Tournez la couronne : glissez dessus de bas en haut, utilisez la molette, ou maintenez « Remonter ». Le ressort s'enroule serré autour de l'arbre.</p>
 <div class="live">
   <div><b data-live="reserve">—</b><span>réserve de marche</span></div>
   <div><b data-live="torque">—</b><span>couple disponible</span></div>
-  <div><b data-live="energy">—</b><span>énergie stockée (ordre de grandeur)</span></div>
+  <div><b data-live="energy">—</b><span>énergie stockée</span></div>
   <div><b data-live="crown">—</b><span>tours de couronne</span></div>
 </div>
-<p>Le trajet du remontage : couronne → tige → pignon coulant → pignon de remontoir → roue de couronne → <strong>rochet</strong> → arbre du barillet. Le <strong>cliquet</strong> saute de dent en dent (le « clic-clic ») et empêche le rochet de revenir en arrière.</p>
-<p>La réserve de marche est typiquement de 40 à 80 heures : 42 h ici. La puissance en jeu est minuscule, de l'ordre du microwatt : environ 2 µW en moyenne. À pleine charge, une bride glissante laisse le ressort patiner dans le tambour, on ne peut donc pas trop remonter.</p>`,
+<p>Le <strong>cliquet</strong> saute de dent en dent (le « clic-clic ») et empêche le rochet de revenir en arrière. À pleine charge, une bride glissante laisse le ressort patiner dans le tambour : on ne peut plus remonter.</p>
+<p>La réserve de marche est typiquement de 40 à 80 heures : 42 h ici.</p>`,
       },
       {
         id: 'rouage', sub: 'rouage', nav: 'Rouage', flip: 0, explode: 0, speed: 60,
@@ -125,7 +125,7 @@ ${subsList}`,
 </div>
 <p>Le barillet fait environ un tour toutes les 7 à 8 heures, alors que la roue d'échappement en fait plusieurs par minute. Si rien ne la freinait, cette chaîne se dérouerait en quelques secondes.</p>
 <div class="ctl"><button class="btn primary" id="anchor-btn">Retirer l'ancre</button><span id="anchor-msg"></span></div>
-<p class="hint">Passez en ×3600 pour voir tourner le barillet lui-même. Les nombres de dents sont ceux de ce modèle : ils donnent les vraies vitesses, sans être relevés sur le mouvement.</p>`,
+<p class="hint">Passez en ×3600 pour voir tourner le barillet lui-même.</p>`,
       },
       {
         id: 'echappement', sub: 'echappement', nav: 'Échappement', flip: 0, explode: 0, speed: 0.025,

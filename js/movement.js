@@ -13,7 +13,6 @@
     const P = {};
     const anc = (r, a, y, c = [0, 0]) => new T.Vector3(c[0] + r * Math.cos(a * deg), y, -(c[1] + r * Math.sin(a * deg)));
     const mesh = (geo, mat) => new T.Mesh(geo, mat);
-    const shift = (path, c) => new T.Path(path.getPoints().map(p => new T.Vector2(p.x + c[0], p.y + c[1])));
     const at = (m, c) => { m.position.x = c[0]; m.position.z = -c[1]; return m; };
     const rel = (c, o) => [c[0] - o[0], c[1] - o[1]];
     const perp = v => [-v[1], v[0]];
@@ -25,39 +24,64 @@
       P[id] = p;
       return p;
     }
-    function kidney(a0, a1, r0, r1) {
-      const pts = [];
-      for (let k = 0; k <= 24; k++) pts.push(G.pol(r1, (a0 + (a1 - a0) * k / 24) * deg));
-      for (let k = 0; k <= 24; k++) pts.push(G.pol(r0, (a1 - (a1 - a0) * k / 24) * deg));
-      return new T.Path(G.chaikin(pts, 3));
-    }
     const pillar = (c, y0, y1, r = 0.8) => at(G.cyl(r, y0, y1, M.plate, 28), c);
 
     /* ================= Bâti : platine ================= */
     L.COCKFOOT = [12.1, -3.3];
+    L.F1 = [-3.2, -9.5]; L.F2 = [9.5, 1.5];          // pieds du pont de rouage
     {
       const p = part('plate', {
         name: 'Platine', sub: 'bati', label: true, ex: 0, anchor: anc(14.6, 168, 0),
-        desc: 'La pièce de fond du mouvement, très ajourée sur le TY2809. Elle porte les pivots inférieurs des roues et, côté cadran, la minuterie.',
+        desc: "La pièce de fond du mouvement, squelettée comme sur le TY2809 : il n'en reste qu'une jante et des bras qui relient les paliers des roues et les pieds des ponts. Elle porte les pivots inférieurs et, côté cadran, la minuterie.",
       });
-      const s = new T.Shape(G.circlePts([0, 0], L.R, 180));
-      s.holes.push(new T.Path(G.circlePts(L.BAL, 5.05, 80)));
-      for (const h of G.spokeHoles(3.4, 1.5, 4, 1.0, 20 * deg)) s.holes.push(shift(h, L.BAR));
-      for (const h of G.spokeHoles(2.75, 1.15, 4, 1.2, 45 * deg)) s.holes.push(h);
-      for (const h of G.spokeHoles(1.65, 0.75, 3, 0.55, 10 * deg)) s.holes.push(shift(h, L.THIRD));
-      s.holes.push(kidney(28, 75, 10.3, 13.7), kidney(150, 182, 10.6, 13.7), kidney(200, 243, 10.2, 13.7));
-      p.add(mesh(G.extrude(s, H.plate[0], H.plate[1], { bevel: 0.12, bevelSeg: 2 }), [M.plate, M.plateEdge]));
-      // potence côté cadran, en travers de l'ouverture du balancier
+      /* Squelette : chaque bras ne sert qu'à tenir un palier (pivot) ou un pied de pont, tout le reste est évidé.
+         Paliers (pivots inférieurs) et pieds de ponts, coordonnées vues côté ponts. */
+      const B = L.BAR, perpU = perp(L.uEP);
+      const F3 = W.add(B, W.dir(100 * deg), 7.1), F4 = W.add(B, W.dir(25 * deg), 6.8), F5 = W.add(B, W.dir(190 * deg), 6.9);
+      const palFoot = W.add(W.add(L.PAL, L.uEP, -1.6), perpU, 3.4);
+      const autoFeet = [95, 190, 20].map(a => W.dir(a * deg).map(v => v * 13.6));
+      const toRim = (c, r = 13.3) => { const k = r / Math.hypot(c[0], c[1]); return [c[0] * k, c[1] * k]; };
+      const D = G.sdf, rIn = 12.45;                  // la jante dépasse à peine du bord intérieur du cadran (12,75)
+      const solids = [
+        D.ring([0, 0], rIn, L.R + 0.5),
+        // paliers
+        D.disc(L.C, 1.45), D.disc(L.MW, 0.62), D.disc(L.THIRD, 0.95), D.disc(B, 1.55), D.disc(L.ESC, 0.85),
+        // pieds des ponts (pont de rouage, de barillet, d'ancre, coq, automatique)
+        D.disc(L.F1, 1.15), D.disc(L.F2, 1.15), D.disc(F3, 1.15), D.disc(F4, 1.15), D.disc(F5, 1.15),
+        D.disc(L.COCKFOOT, 1.45), D.disc(palFoot, 0.95), ...autoFeet.map(c => D.disc(c, 1.0)),
+        // rayon 7 h (vu côté cadran : 5 h) : centre → roue moyenne → pied du pont de rouage → jante
+        D.seg(L.C, L.THIRD, 0.5, 0.42), D.seg(L.THIRD, L.F1, 0.42, 0.45), D.seg(L.F1, toRim(L.F1), 0.45, 0.6),
+        // rayon 3 h : centre → échappement → pied du pont d'ancre → coq et pont de rouage
+        D.seg(L.C, L.ESC, 0.5, 0.42), D.seg(L.ESC, palFoot, 0.4), D.seg(palFoot, L.COCKFOOT, 0.42, 0.5),
+        D.seg(palFoot, L.F2, 0.42), D.seg(L.F2, autoFeet[2], 0.45, 0.55),
+        // barillet : tenu par trois bras (centre via la minuterie, pieds de son pont)
+        D.seg(L.C, L.MW, 0.45), D.seg(L.MW, B, 0.42, 0.5), D.seg(B, F3, 0.5, 0.55), D.seg(B, F5, 0.5, 0.5),
+        D.seg(F5, toRim(F5), 0.5, 0.6), D.seg(F4, toRim(F4), 0.45, 0.6),
+        // bande ajourée entre les pieds F4 et F2 (le treillis à trous ronds de la photo, côté 10 h)
+        D.seg(F4, W.lerp2(F4, L.F2, 0.5), 0.75, 1.0), D.seg(W.lerp2(F4, L.F2, 0.5), L.F2, 1.0, 0.75),
+        // patte du remontoir, sous la tige (3 h côté cadran)
+        D.seg([-L.R, 0.1], [-7.6, 0.25], 1.25, 0.8),
+      ];
+      const holes = [
+        ...[0.27, 0.5, 0.73].map(t => D.disc(W.lerp2(F4, L.F2, t), t === 0.5 ? 0.5 : 0.42)),
+        D.disc([-11.4, 0.15], 0.5), D.disc([-9.4, 0.2], 0.38),
+      ];
+      const field = G.sdfField({ solids, holes, k: 0.7, clipR: L.R });
+      for (const s of G.sdfShapes(field, L.R + 0.2, 0.05)) {
+        p.add(mesh(G.extrude(s, H.plate[0], H.plate[1], { bevel: 0.1, bevelSeg: 2, curveSeg: 1 }), [M.plate, M.plateEdge]));
+      }
+      // potence côté cadran, en travers de l'ouverture du balancier : elle porte les rubis inférieurs
+      // de la roue d'échappement, de l'ancre et du balancier, et les goupilles de limitation
       const far = W.add(L.BAL, L.uEP, 5.6);
       p.add(G.bridge([[[...L.ESC, 0.7], [...far, 0.78]]], -1.4, -1.0, { bevel: 0.07 }));
       for (const c of [L.C, L.THIRD, L.ESC, L.PAL, L.BAL, L.BAR]) p.add(G.jewel(c, -1.4, 0.27, -1));
       p.add(G.screw(far, -1.4, 0.5, -1));
-      // goupilles de limitation de l'ancre
+      // goupilles de limitation de l'ancre, plantées dans la potence
       const beta = Math.atan2(L.uEP[1], L.uEP[0]);
       for (const sgn of [1, -1]) {
         const loc = [1.5, sgn * (0.3 + 1.5 * Math.sin(L.alphaMax))];
         const w = W.add(L.PAL, [loc[0] * Math.cos(beta) - loc[1] * Math.sin(beta), loc[0] * Math.sin(beta) + loc[1] * Math.cos(beta)]);
-        p.add(at(G.cyl(0.11, 0, 1.12, M.steel, 12), w));
+        p.add(at(G.cyl(0.11, -1.0, 1.12, M.steel, 12), w));
       }
     }
 
@@ -258,7 +282,7 @@
         [[f - 0.52, -0.31, 0.14], [f + 0.12, -0.28, 0.1]],
         [[f - 0.56, 0.3, 0.13], [f - 0.56, -0.3, 0.13]],
       ], H.pallet[0], H.pallet[1], { bevel: 0.02, mat: M.steel, edge: M.plateEdge }));
-      p.add(G.cyl(0.1, -0.3, H.palletBridge[0] + 0.1, M.pinion));
+      p.add(G.cyl(0.1, -1.0, H.palletBridge[0] + 0.1, M.pinion));   // descend jusqu'au rubis de la potence
       p.add(at(G.cyl(0.07, 0.75, H.pallet[0], M.steel, 8), [f - 0.62, 0]));   // dard
     }
     {
@@ -344,7 +368,6 @@
       p.add(G.jewel(L.PAL, H.palletBridge[1], 0.24, 1));
     }
     {
-      L.F1 = [-3.2, -9.5]; L.F2 = [9.5, 1.5];
       const p = part('trainBridge', {
         name: 'Pont de rouage', sub: 'bati', label: true, ex: 3.9 * S, anchor: anc(0.8, 0, H.bridge[1], L.F2),
         desc: "Il tient les pivots supérieurs des roues moyenne, de secondes et d'échappement, chacun logé dans un rubis.",
