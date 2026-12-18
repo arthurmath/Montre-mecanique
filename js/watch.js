@@ -49,7 +49,7 @@
       p.add(mesh(G.extrude(s, -5.0, -3.2, { bevel: 0.55, bevelSeg: 3 }), [M.caseBrushed, M.casePolished]));
       for (let k = 0; k < 4; k++) {
         const a = (45 + 90 * k) * deg, c = [19.3 * Math.cos(a), 19.3 * Math.sin(a)];
-        p.add(G.screw(c, -5.0, 0.85, -1, M.bezelScrew, a + Math.PI / 2)); // fente tangente au cercle des vis
+        p.add(G.screw(c, -5.0, 0.85, -1, M.bezelScrew, a + Math.PI / 2, M.bezelSlot)); // fente tangente au cercle des vis
       }
     }
 
