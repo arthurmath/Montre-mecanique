@@ -96,11 +96,6 @@
         else if (k === 'torque') t = `${fr(s.torque(s.w) * 100)} %`;
         else if (k === 'energy') t = `${fr(0.35 * s.w, 2)} J`;
         else if (k === 'crown') t = fr(s.crown / TAU, 1);
-        else if (k === 'beats') t = fr(Math.max(0, Math.floor((s.T - s.Toff) / s.beat)));
-        else if (k === 'locked') {
-          const frac = s.mode === 'run' && s.A > s.thLift ? 2 / Math.PI * Math.asin(s.thLift / s.A) : 1;
-          t = s.mode === 'run' ? `${fr((1 - frac) * 100)} %` : '100 %';
-        }
         else if (k === 'rate') t = `${signed(s.rate * 86400)} s`;
         else if (k === 'freq') t = `${fr(s.F0 * (1 + s.rate), 4)} Hz`;
         else if (k === 'drift') t = `${signed(s.drift(), 1)} s`;

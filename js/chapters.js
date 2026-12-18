@@ -118,7 +118,6 @@ ${subsList}`,
   <div class="row"><b>Roue d'échappement</b><em>1 tour / 5 s</em><small>12 tours par minute, 5 400 fois plus vite que le barillet</small><div class="bar"><i style="width:100%"></i></div></div>
 </div>
 <p>Le barillet fait environ un tour toutes les 7 à 8 heures, alors que la roue d'échappement en fait plusieurs par minute. Si rien ne la freinait, cette chaîne se dérouerait en quelques secondes.</p>
-<div class="ctl"><button class="btn primary" id="anchor-btn">Retirer l'ancre</button><span id="anchor-msg"></span></div>
 <p class="hint">Passez en ×3600 pour voir tourner le barillet lui-même.</p>`,
       },
       {
@@ -140,10 +139,7 @@ ${subsList}`,
   <li>il découpe l'énergie du ressort en paquets discrets</li>
   <li>à chaque libération, la dent de la roue glisse sur le plan incliné d'une palette et rend une petite <strong>impulsion</strong> à l'oscillateur, ce qui compense ses pertes par frottement.</li>
 </ul>
-<div class="live">
-  <div><b data-live="beats">—</b><span>alternances depuis l'ouverture</span></div>
-  <div><b data-live="locked">—</b><span>du temps, la roue est bloquée</span></div>
-</div>
+<div class="ctl"><button class="btn primary" id="anchor-btn">Retirer l'ancre</button><span id="anchor-msg"></span></div>
 <p class="hint">Au ralenti ×1/40, suivez les phases affichées en haut de la vue. Activez le son pour entendre le tic-tac.</p>`,
       },
       {

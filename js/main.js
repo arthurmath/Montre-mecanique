@@ -146,7 +146,7 @@
       i = Math.max(0, Math.min(chapters.length - 1, i));
       if (i === A.ci) return;
       const prev = chapters[A.ci];
-      if (prev && prev.id === 'rouage' && !sim.anchorIn) { sim.insertAnchor(); A.freeMsg = ''; }
+      if (prev && prev.id === 'echappement' && !sim.anchorIn) { sim.insertAnchor(); A.freeMsg = ''; }
       A.ci = i;
       const c = chapters[i];
       ui.renderChapter(i);

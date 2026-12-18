@@ -105,12 +105,12 @@
       caseBrushed: phys({ color: 0xd3d8df, metalness: 1, roughness: 0.32, anisotropy: 0.75 }),
       casePolished: phys({ color: 0xe6eaef, metalness: 1, roughness: 0.06 }),
       bezelScrew: phys({ color: 0xf2f4f7, metalness: 0.85, roughness: 0.28, emissive: 0x3a3e44 }),
-      bezelSlot: phys({ color: 0x5a616c, metalness: 0.6, roughness: 0.5 }),
+      bezelSlot: phys({ color: 0x858c97, metalness: 0.6, roughness: 0.45 }),
       dial: phys({ color: 0xffffff, map: dialColor, metalness: 0.55, roughness: 0.34, roughnessMap: rays, anisotropy: 1, anisotropyMap: sun, clearcoat: 0.25, clearcoatRoughness: 0.12, envMapIntensity: 0.8 }),
       flange: phys({ color: 0xffffff, map: track, metalness: 0.2, roughness: 0.45 }),
       lume: phys({ color: 0xf1f4ec, metalness: 0, roughness: 0.55, emissive: 0x1a1f18 }),
       rotor: phys({ color: 0xc5ccd6, metalness: 1, roughness: 0.3, anisotropy: 0.9, anisotropyMap: sunRotor }),
-      glass: phys({ color: 0xffffff, metalness: 0, roughness: 0.02, transparent: true, opacity: 0.16, specularIntensity: 1, envMapIntensity: 1.6, side: T.DoubleSide }),
+      glass: phys({ color: 0xffffff, metalness: 0, roughness: 0.0, transparent: true, opacity: 0.06, specularIntensity: 0.35, envMapIntensity: 0.45, depthWrite: false, side: T.DoubleSide }),
       axis: new T.LineDashedMaterial({ color: 0xdfe8ff, dashSize: 0.7, gapSize: 0.5, transparent: true, opacity: 0, depthWrite: false }),
     });
   };
