@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anatomie d'une montre mécanique</title>
+<meta name="claude:search" content="Explorateur 3D interactif d'une montre mécanique automatique : une Copilote à cadran squelette bleu et son calibre Seagull TY2809. On tourne la couronne pour armer le ressort, on éclate le mouvement le long de son axe, puis on suit en action le barillet, le rouage, l'échappement à ancre suisse, le balancier-spiral et la minuterie, au ralenti ou en accéléré. Pièces métalliques rendues en temps réel sur fond bleu nuit, avec étiquettes et chapitres explicatifs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="app">
+  <section id="stage" aria-label="Montre en 3D">
+    <svg id="leaders" aria-hidden="true"></svg>
+    <div id="labels" aria-hidden="true"></div>
+
+    <div id="readout" aria-live="off">
+      <span><b id="r-time">--:--:--</b> à la montre</span>
+      <span><b id="r-freq">3 Hz</b> · <b id="r-amp">—</b> d'amplitude</span>
+    </div>
+
+    <div id="phase" hidden>
+      <span data-ph="0">Repos</span><span data-ph="1">Dégagement</span><span data-ph="2">Impulsion</span><span data-ph="3">Chute</span><span data-ph="4">Verrouillage</span>
+    </div>
+
+    <div id="tooltip" hidden></div>
+
+    <div id="card" hidden>
+      <button id="card-x" aria-label="Fermer">×</button>
+      <small id="card-sub"></small>
+      <h3 id="card-name"></h3>
+      <p id="card-desc"></p>
+      <p id="card-speed"></p>
+    </div>
+
+    <div id="loading"><div class="spin"></div><p>Assemblage du calibre TY2809…</p></div>
+
+    <div id="hud">
+      <div class="grp reserve">
+        <div class="gauge" title="Réserve de marche"><i id="g-fill"></i></div>
+        <div class="gtxt"><b id="g-h">0 h</b><small>réserve</small></div>
+        <button id="wind" class="btn primary" title="Maintenir pour tourner la couronne">Remonter</button>
+      </div>
+      <div class="grp speeds" role="group" aria-label="Vitesse du temps">
+        <button class="btn icon" id="pause" aria-label="Pause">❚❚</button>
+        <button class="btn sp" data-s="0.025">×1/40</button>
+        <button class="btn sp" data-s="0.2">×1/5</button>
+        <button class="btn sp" data-s="1">×1</button>
+        <button class="btn sp" data-s="60">×60</button>
+        <button class="btn sp" data-s="3600">×3600</button>
+      </div>
+      <label class="grp slider"><span>Éclaté</span><input id="explode" type="range" min="0" max="1" step="0.001" value="0"></label>
+      <div class="grp toggles">
+        <button class="btn tg on" id="t-labels" aria-pressed="true">Étiquettes</button>
+        <button class="btn tg" id="t-xray" aria-pressed="false">Rayons X</button>
+        <button class="btn tg" id="t-sound" aria-pressed="false">Son</button>
+      </div>
+    </div>
+  </section>
+
+  <aside id="panel">
+    <header id="head">
+      <h1>Anatomie d'une montre mécanique</h1>
+      <p>Copilote réf. 308G161 · calibre Seagull TY2809</p>
+    </header>
+    <nav id="steps" aria-label="Chapitres"></nav>
+    <article id="chapter" aria-live="polite"></article>
+    <footer id="nav">
+      <button class="btn" id="prev">← Précédent</button>
+      <span id="count"></span>
+      <button class="btn primary" id="next">Suivant →</button>
+    </footer>
+  </aside>
+</div>
+
+<script type="module">
+  import * as THREE from 'three';
+  import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+  import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+  import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+  import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+  window.THREE = Object.assign({}, THREE, { OrbitControls, RoomEnvironment, RoundedBoxGeometry, mergeGeometries });
+</script>
+<script defer src="js/core.js"></script>
+<script defer src="js/materials.js"></script>
+<script defer src="js/geometry.js"></script>
+<script defer src="js/springs.js"></script>
+<script defer src="js/movement.js"></script>
+<script defer src="js/watch.js"></script>
+<script defer src="js/sim.js"></script>
+<script defer src="js/audio.js"></script>
+<script defer src="js/chapters.js"></script>
+<script defer src="js/labels.js"></script>
+<script defer src="js/ui.js"></script>
+<script defer src="js/main.js"></script>
+</body>
+</html>
