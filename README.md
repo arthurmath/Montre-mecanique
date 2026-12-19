@@ -22,7 +22,7 @@
 
 Comment un ressort enroulé dans un tambour d'à peine plus d'un centimètre peut-il donner l'heure pendant 42 heures ? Ce site répond en huit chapitres, avec une montre de **38 pièces** que l'on peut faire tourner, éclater, ralentir, accélérer et dérégler.
 
-**Aucun fichier 3D dans ce dépôt.** Chaque dent, chaque pont, chaque spire du ressort est calculée en TypeScript au chargement de la page.
+**Aucun fichier 3D dans ce dépôt.** Chaque dent, chaque pont, chaque spire du ressort est modelisée en Typescript.
 
 ## Au cœur du mouvement
 
@@ -32,10 +32,10 @@ Dans la vraie montre, cette scène se joue six fois par seconde. Le site la rale
 
 ## À essayer en premier
 
-1. **Retirez l'ancre** (chapitre *Transmission*). Plus rien ne freine le rouage : une réserve pleine de 42 heures se vide en six secondes environ.
-2. **Remontez la montre** en faisant glisser la couronne de bas en haut. Le ressort s'enroule autour de son arbre et le cliquet claque.
+1. **Remontez la montre** en faisant glisser la couronne de bas en haut. Le ressort s'enroule autour de son arbre et le cliquet claque.
+2. **Retirez l'ancre** (chapitre *Transmission*). Plus rien ne freine le rouage : une réserve pleine de 42 heures se vide en six secondes environ.
 3. **Déréglez-la** avec la raquette (chapitre *Balancier*), passez en ×3600 et regardez l'écart avec l'heure exacte se creuser.
-4. **Activez le son.** Le tic, le tac et le cliquet sont synthétisés, sans aucun fichier audio.
+4. **Activez le son.** Le tic, le tac et le cliquet sont synthétisés, sans fichier audio.
 
 ## Visite guidée
 
@@ -102,9 +102,9 @@ npm install
 npm run dev
 ```
 
-Ouvrez ensuite <http://localhost:5173>. `npm run build` vérifie les types puis génère le site dans `dist/`, et `npm run typecheck` vérifie seulement les types. La police vient de Google Fonts : sans connexion internet, une police du système la remplace.
+Ouvrez ensuite <http://localhost:5173>. `npm run build` vérifie les types puis génère le site dans `dist/`. La police vient de Google Fonts : sans connexion internet, une police du système la remplace.
 
-**Raccourcis :** <kbd>←</kbd> <kbd>→</kbd> pour changer de chapitre, <kbd>Échap</kbd> pour fermer une fiche. Chaque chapitre a son adresse, par exemple [`#echappement`](https://montre-mecanique.vercel.app/#echappement).
+**Raccourcis :** <kbd>←</kbd> <kbd>→</kbd> pour changer de chapitre, <kbd>Échap</kbd> pour fermer une fiche.
 
 ## Fidélité du modèle
 
