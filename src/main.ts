@@ -79,7 +79,7 @@ function start(): void {
   }
   const pmrem = new T.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(studio(), 0.02).texture;
-  scene.environmentIntensity = 1.0;
+  scene.environmentIntensity = 1.25;
 
   const camera = new T.PerspectiveCamera(32, 1, 0.3, 3000);
   const controls = new OrbitControls(camera, renderer.domElement);

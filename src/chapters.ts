@@ -74,7 +74,7 @@ export function createChapters(): Chapter[] {
   return [
     {
       id: 'montre', nav: 'La montre', flip: 1, explode: 0, speed: 1,
-      cam: { pos: [28, 136, 72], target: [0, -10, -1] },
+      cam: { pos: [12, 136, 76], target: [0, -10, -1] },
       show: { case: 1, bracelet: 1, dial: 1, auto: 1 },
       labels: ['crown', 'dial', 'balance', 'barrel'],
       html: `
@@ -109,7 +109,7 @@ ${subsList}`,
     },
     {
       id: 'energie', sub: 'energie', nav: 'Barillet', flip: 0, explode: 0, speed: 1,
-      cam: { pos: plus(tBar, [-2, 50, 25]), target: tBar },
+      cam: { pos: plus(tBar, [-2, 50, 25]), target: plus(tBar, [0, 0, 4]) },   // visée sous le barillet : il remonte au-dessus des commandes
       show: { case: 0, bracelet: 0, dial: 0, auto: 0 },
       focus: ['crown', 'stem', 'windPinion', 'slidingPinion', 'crownWheel', 'ratchet', 'click', 'barrel', 'mainspring', 'arbor'],
       op: { barrelCover: 0, ratchet: 0.22, center: 0.3 },
