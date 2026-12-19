@@ -70,7 +70,6 @@ ${subsList}`,
   <div><b>21 rubis</b><span>pivots et palettes</span></div>
   <div><b>3 Hz</b><span>6 « tic » par seconde</span></div>
 </div>
-<p>De haut en bas : la masse oscillante et son pont, le coq et les ponts, le spiral et le balancier, l'ancre, les roues du rouage et le barillet, la platine, puis côté cadran la minuterie, le cadran et les aiguilles.</p>
 <p>Les pointillés matérialisent les axes : chaque roue pivote entre la platine et un pont, dans des rubis qui réduisent le frottement.</p>
 <p class="hint">Réglez l'écartement avec le curseur « Éclaté ». Survolez une pièce pour la nommer, cliquez pour en savoir plus : le mécanisme continue de tourner pendant l'éclatement.</p>`,
       },
@@ -85,14 +84,14 @@ ${subsList}`,
 <h2><span class="n">①</span> Le barillet</h2>
 <p class="lede">La source d'énergie</p>
 <p>Un ressort spiral en acier, le <strong>ressort moteur</strong>, est enroulé dans un tambour appelé <strong>barillet</strong>. Remonter la montre revient à comprimer ce ressort, soit avec la couronne, soit avec une masse oscillante dans une montre automatique. En se détendant, il fait tourner le barillet avec un couple quasiment constant.</p>
-<p class="hint">Tournez la couronne : glissez dessus de bas en haut, utilisez la molette, ou maintenez « Remonter ». Le ressort s'enroule serré autour de l'arbre.</p>
 <div class="live">
   <div><b data-live="reserve">—</b><span>réserve de marche</span></div>
   <div><b data-live="torque">—</b><span>couple disponible</span></div>
   <div><b data-live="energy">—</b><span>énergie stockée</span></div>
   <div><b data-live="crown">—</b><span>tours de couronne</span></div>
 </div>
-<p>Le <strong>cliquet</strong> saute de dent en dent (le « clic-clic ») et empêche le rochet de revenir en arrière. À pleine charge, une bride glissante laisse le ressort patiner dans le tambour : on ne peut plus remonter.</p>`,
+<p>Le <strong>cliquet</strong> saute de dent en dent (le « clic-clic ») et empêche le rochet de revenir en arrière. À pleine charge, une bride glissante laisse le ressort patiner dans le tambour : on ne peut plus remonter.</p>
+<p class="hint">Tournez la couronne : glissez dessus de bas en haut, utilisez la molette, ou maintenez « Remonter ». Le ressort s'enroule serré autour de l'arbre.</p>`,
       },
       {
         id: 'rouage', sub: 'rouage', nav: 'Transmission', flip: 0, explode: 0, speed: 60,
