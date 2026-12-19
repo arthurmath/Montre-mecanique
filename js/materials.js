@@ -65,6 +65,23 @@
     sunRotor.repeat.set(1 / 32, 1 / 32); sunRotor.offset.set(0.5, 0.5);
     sunRotor.wrapS = sunRotor.wrapT = T.ClampToEdgeWrapping; sunRotor.needsUpdate = true;
 
+    // Stries radiales profondes et irrégulières de la masse oscillante (texture centrée, 32 mm de côté)
+    const striae = canvasTex(2048, 2048, (g, w, h) => {
+      g.fillStyle = '#a8a8a8'; g.fillRect(0, 0, w, h);
+      g.translate(w / 2, h / 2);
+      for (let i = 0; i < 2600; i++) {
+        const a = Math.random() * Math.PI * 2, da = (Math.random() - 0.5) * 0.012;
+        const r0 = (10.8 + Math.random() * 2.4) * w / 32, r1 = r0 + (0.6 + Math.random() * 2.6) * w / 32;
+        const v = 70 + Math.random() * 185 | 0;
+        g.strokeStyle = `rgba(${v},${v},${v},0.6)`;
+        g.lineWidth = 1 + Math.random() * 4;
+        g.beginPath(); g.moveTo(Math.cos(a) * r0, Math.sin(a) * r0); g.lineTo(Math.cos(a + da) * r1, Math.sin(a + da) * r1); g.stroke();
+      }
+    });
+    striae.repeat.set(1 / 32, 1 / 32); striae.offset.set(0.5, 0.5);
+    striae.wrapS = striae.wrapT = T.ClampToEdgeWrapping;
+    striae.anisotropy = aniso;
+
     // Dégradé bleu du cadran (réhaut compris)
     const dialColor = canvasTex(512, 512, (g, w, h) => {
       const gr = g.createRadialGradient(w / 2, h / 2, w * 0.3, w / 2, h / 2, w * 0.5);
@@ -89,7 +106,7 @@
     const phys = o => new T.MeshPhysicalMaterial(o);
 
     Object.assign(M, {
-      tex: { grain, rays, sun, sunRotor, dialColor, track },
+      tex: { grain, rays, sun, sunRotor, striae, dialColor, track },
       plate: phys({ color: 0xaab1bb, metalness: 1, roughness: 0.62, roughnessMap: grain, bumpMap: grain, bumpScale: 0.35 }),
       plateEdge: phys({ color: 0xe2e6ec, metalness: 1, roughness: 0.14 }),
       gold: phys({ color: 0xdcab55, metalness: 1, roughness: 0.3 }),
@@ -110,6 +127,8 @@
       flange: phys({ color: 0xffffff, map: track, metalness: 0.2, roughness: 0.45 }),
       lume: phys({ color: 0xf1f4ec, metalness: 0, roughness: 0.55, emissive: 0x1a1f18 }),
       rotor: phys({ color: 0xc5ccd6, metalness: 1, roughness: 0.3, anisotropy: 0.9, anisotropyMap: sunRotor }),
+      rotorBand: phys({ color: 0xa9aaab, metalness: 1, roughness: 0.38, anisotropy: 0.6, anisotropyMap: sunRotor }),
+      rotorMass: phys({ color: 0x9ea3aa, metalness: 1, roughness: 0.5, map: striae, roughnessMap: striae, bumpMap: striae, bumpScale: 1.2, anisotropy: 0.7, anisotropyMap: sunRotor }),
       glass: phys({ color: 0xffffff, metalness: 0, roughness: 0.0, transparent: true, opacity: 0.06, specularIntensity: 0.35, envMapIntensity: 0.45, depthWrite: false, side: T.DoubleSide }),
       axis: new T.LineDashedMaterial({ color: 0xdfe8ff, dashSize: 0.7, gapSize: 0.5, transparent: true, opacity: 0, depthWrite: false }),
     });

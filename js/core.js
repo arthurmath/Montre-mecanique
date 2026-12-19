@@ -111,7 +111,7 @@ window.W = window.W || {};
     ratchet: [2.57, 2.82],
     cock: [2.48, 2.9],
     autoBridge: [3.0, 3.28],
-    rotor: [3.42, 3.82],
+    rotor: [3.52, 3.82],
     cannon: [-2.95, -1.45], cannonTeeth: [-1.78, -1.5],
     minuteWheel: [-1.78, -1.62], minutePinion: [-2.14, -1.8],
     hourWheel: [-2.14, -2.0], hourPipe: [-3.02, -2.0],

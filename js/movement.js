@@ -423,20 +423,44 @@
     }
     {
       const p = part('rotor', {
-        name: 'Masse oscillante', sub: 'auto', label: true, ex: 6.4 * S, anchor: anc(12.2, 215, H.rotor[1]),
+        name: 'Masse oscillante', sub: 'auto', label: true, ex: 6.4 * S, anchor: anc(12.6, 93.2, H.rotor[1]),
         desc: "Elle tourne au gré des mouvements du poignet pour remonter le ressort. Non animée ici : on remonte à la couronne.",
       }, L.C);
-      const a0 = 215, pts = [];
-      for (let k = 0; k <= 48; k++) pts.push(G.pol(14.9, (a0 - 88 + 176 * k / 48) * deg));
-      for (let k = 0; k <= 48; k++) pts.push(G.pol(9.7, (a0 + 88 - 176 * k / 48) * deg));
-      p.add(mesh(G.extrude(new T.Shape(G.chaikin(pts, 2)), H.rotor[0], H.rotor[1], { bevel: 0.08 }), [M.rotor, M.casePolished]));
-      const m1 = W.dir((a0 - 30) * deg).map(v => v * 5.4), m2 = W.dir((a0 + 12) * deg).map(v => v * 10.2);
-      const m3 = W.dir((a0 + 50) * deg).map(v => v * 6.4), m4 = W.dir((a0 + 70) * deg).map(v => v * 10.2);
-      p.add(G.bridge([
-        [[0, 0, 2.45]], [[0, 0, 1.5], [...m1, 0.95]], [[...m1, 0.95], [...m2, 1.15]],
-        [[0, 0, 1.3], [...m3, 0.75]], [[...m3, 0.75], [...m4, 0.9]],
-      ], H.rotor[0], H.rotor[0] + 0.24, { bevel: 0.05, mat: M.rotor, edge: M.casePolished }));
-      p.add(G.screw([0, 0], H.rotor[0] + 0.24, 1.05));
+      /* Profil relevé sur une photo du TY2809 (côté fond), en mm. Le rotor est symétrique : on décrit une moitié,
+         u = écart à l'axe de symétrie, v = distance au centre vers la masse. */
+      const a0 = 93.2, ev = W.dir(a0 * deg), eu = perp(ev);
+      const uv = (u, v) => new T.Vector3(ev[0] * v + eu[0] * u, ev[1] * v + eu[1] * u, 0);
+      const arc = (r, d0, d1, n) => Array.from({ length: n + 1 }, (_, i) => { const a = (d0 + (d1 - d0) * i / n) * deg; return [r * Math.cos(a), r * Math.sin(a)]; });
+      // demi-profil → contour fermé lissé ; les points sur l'axe (u = 0) ne sont pas dédoublés
+      const contour = half => {
+        const mirror = half.filter(q => Math.abs(q[0]) > 1e-6).reverse().map(([u, v]) => [-u, v]);
+        const ctrl = half.concat(mirror).map(q => uv(...q));
+        return new T.CatmullRomCurve3(ctrl, true, 'centripetal').getPoints(ctrl.length * 5).slice(0, -1).map(q => new T.Vector2(q.x, q.y));
+      };
+      const rHub = 2.78, rRim = 11.48, rWin = 10.46;
+      // support sablé : moyeu, deux bras en S et jante, d'une seule pièce
+      const carrier = new T.Shape(contour([
+        ...arc(rHub, -90, -8, 9),
+        [2.93, 0.42], [3.26, 1.0], [3.74, 1.54], [4.43, 2.0], [5.3, 2.3], [6.15, 2.37], [7.0, 2.18], [7.75, 1.82],   // creux du bras
+        [8.55, 1.2], [9.3, 0.66], [10.0, 0.2], [10.6, 0.02], [11.15, 0.03], [11.4, 0.2],                             // remontée vers la corne
+        ...arc(rRim, 2.6, 90, 16),
+      ]));
+      carrier.holes.push(new T.Path(contour([
+        ...arc(rHub, 90, 60, 4),
+        [1.88, 2.13], [2.33, 2.08], [2.79, 2.31], [3.5, 2.78], [4.25, 3.22], [5.1, 3.51], [6.0, 3.6], [6.95, 3.5],
+        [7.85, 3.15], [8.65, 2.6], [9.2, 2.27], [9.65, 2.16], [9.98, 2.4], [10.07, 2.8],
+        ...arc(rWin, 18.2, 90, 14),
+      ])));
+      const rScrew = 1.55;
+      carrier.holes.push(new T.Path(G.circlePts([0, 0], rScrew + 0.14, 48)));
+      const yC = [H.rotor[0] + 0.1, H.rotor[1] + 0.08];
+      p.add(mesh(G.extrude(carrier, yC[0], yC[1], { bevel: 0.05, bevelSeg: 2 }), [M.plate, M.plateEdge]));
+      // masse lourde : secteur strié radialement, bordé d'un bandeau satiné
+      const sector = (rIn, rOut) => new T.Shape([...arc(rOut, 1.3, 178.7, 96), ...arc(rIn, 178.7, 1.3, 96)].map(q => { const w = uv(...q); return new T.Vector2(w.x, w.y); }));
+      p.add(mesh(G.extrude(sector(11.3, 13.84), H.rotor[0], H.rotor[1], { bevel: 0.03 }), [M.rotorMass, M.plateEdge]));
+      p.add(mesh(G.extrude(sector(13.8, 14.9), H.rotor[0], H.rotor[1] - 0.04, { bevel: 0.05 }), [M.rotorBand, M.plateEdge]));
+      p.add(G.cyl(rScrew + 0.2, H.rotor[0], yC[0] + 0.06, M.steel, 40));
+      p.add(G.screw([0, 0], yC[0] + 0.06, rScrew, 1, null, a0 * deg));
     }
 
     /* ================= ⑤ Minuterie (côté cadran) ================= */
