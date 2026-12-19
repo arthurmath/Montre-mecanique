@@ -45,12 +45,12 @@ Dans la vraie montre, cette scène se joue six fois par seconde. Le site la rale
     <td width="50%"><img src="docs/rouage.webp" alt="Les roues du rouage de finissage"><br><b>② La transmission</b><br>Du barillet à l'échappement</td>
   </tr>
   <tr>
-    <td><img src="docs/balancier.webp" alt="Le balancier doré et son spiral"><br><b>④ Le balancier-spiral</b><br>La référence de temps, à 3 Hz</td>
+    <td><img src="docs/echappement-etiquettes.webp" alt="La roue d'échappement, l'ancre et le plateau du balancier"><br><b>③ L'échappement</b><br>Le frein régulé</td>
     <td><img src="docs/minuterie.webp" alt="Les aiguilles et les roues de la minuterie"><br><b>⑤ La minuterie</b><br>Des minutes aux heures</td>
   </tr>
 </table>
 
-Le chapitre ③ est l'échappement, juste au-dessus. Les cinq sous-systèmes forment une chaîne, avec une boucle qui fait tout l'intérêt de la mécanique :
+Il manque ici le ④, le balancier-spiral, qui bat à 3 Hz et donne le rythme. Les cinq sous-systèmes forment une chaîne, avec une boucle qui fait tout l'intérêt de la mécanique :
 
 ```mermaid
 flowchart LR
