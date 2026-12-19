@@ -1,5 +1,6 @@
 /* Chapitres du parcours : texte, cadrage de caméra (coordonnées monde), retournement, écartement,
-   pièces mises en avant, vitesse du temps. flip = 1 : cadran vers le haut ; flip = 0 : côté ponts. */
+   pièces mises en avant, vitesse du temps. via : vue intermédiaire traversée en venant du chapitre
+   « from », avant la vue finale. flip = 1 : cadran vers le haut ; flip = 0 : côté ponts. */
 (function (W) {
   'use strict';
   const L = W.L;
@@ -12,18 +13,18 @@
 <svg class="loop" viewBox="0 0 360 178" role="img" aria-label="Chaîne : ressort, transmission, échappement et balancier en boucle, rouage vers minuterie et aiguilles">
   <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cfd9f2"/></marker></defs>
   <g stroke="#cfd9f2" stroke-width="1.6" fill="none">
-    <path d="M88 34 H120" marker-end="url(#ar)"/><path d="M200 34 H232" marker-end="url(#ar)"/>
-    <path d="M272 52 C 300 70, 300 104, 272 122" marker-end="url(#ar)"/><path d="M232 128 C 214 110, 214 74, 232 56" marker-end="url(#ar)" stroke-dasharray="4 3"/>
-    <path d="M160 52 V112" marker-end="url(#ar)"/>
+    <path d="M76 34 H102" marker-end="url(#ar)"/><path d="M204 34 H230" marker-end="url(#ar)"/>
+    <path d="M280 54 C 268 72, 268 94, 280 112" marker-end="url(#ar)"/><path d="M306 112 C 318 94, 318 72, 306 54" marker-end="url(#ar)" stroke-dasharray="4 3"/>
+    <path d="M154 52 V112" marker-end="url(#ar)"/>
   </g>
   <g>
-    <rect x="6" y="16" width="82" height="36" rx="9" fill="#ff8a5b"/><text x="47" y="39" text-anchor="middle" fill="#0a1636" style="fill:#0a1636">Ressort</text>
-    <rect x="120" y="16" width="80" height="36" rx="9" fill="#f2c14e"/><text x="160" y="39" text-anchor="middle" style="fill:#0a1636">Transmission</text>
+    <rect x="4" y="16" width="72" height="36" rx="9" fill="#ff8a5b"/><text x="40" y="39" text-anchor="middle" fill="#0a1636" style="fill:#0a1636">Barillet</text>
+    <rect x="104" y="16" width="100" height="36" rx="9" fill="#f2c14e"/><text x="154" y="39" text-anchor="middle" style="fill:#0a1636">Transmission</text>
     <rect x="232" y="16" width="122" height="36" rx="9" fill="#ff3d7f"/><text x="293" y="39" text-anchor="middle" style="fill:#fff">Échappement</text>
-    <rect x="232" y="114" width="122" height="36" rx="9" fill="#3fd6c2"/><text x="293" y="137" text-anchor="middle" style="fill:#0a1636">Balancier-spiral</text>
-    <rect x="104" y="114" width="112" height="36" rx="9" fill="#8fb4ff"/><text x="160" y="137" text-anchor="middle" style="fill:#0a1636">Minuterie</text>
-    <text class="t2" x="300" y="92">impulsions</text><text class="t2" x="186" y="92">rythme</text>
-    <text class="t2" x="166" y="170" text-anchor="middle">aiguilles</text>
+    <rect x="232" y="114" width="122" height="36" rx="9" fill="#3fd6c2"/><text x="293" y="137" text-anchor="middle" style="fill:#0a1636">Balancier</text>
+    <rect x="98" y="114" width="112" height="36" rx="9" fill="#8fb4ff"/><text x="154" y="137" text-anchor="middle" style="fill:#0a1636">Minuterie</text>
+    <text class="t2" x="265" y="87" text-anchor="end">impulsions</text><text class="t2" x="321" y="87">rythme</text>
+    <text class="t2" x="154" y="170" text-anchor="middle">aiguilles</text>
   </g>
 </svg>`;
 
@@ -43,38 +44,32 @@
         show: { case: 1, bracelet: 1, dial: 1, auto: 1 },
         labels: ['crown', 'dial', 'balance', 'barrel'],
         html: `
-<h2>Une montre est un oscillateur entretenu.</h2>
+<h2>Une montre est un oscillateur entretenu</h2>
 <p>Un ressort stocke de l'énergie, un oscillateur bat à fréquence fixe, et un mécanisme distribue cette énergie par petites impulsions régulières. Le tout se décompose en cinq sous-systèmes, que l'on va démonter un par un.</p>
-<p>Le modèle s'inspire de la Copilote 308G161 Bleu Soleillé Squelette de Pierre Lannier.</p>
-<div class="specs">
-  <div><b>43 mm</b><span>boîtier tonneau acier</span></div>
-  <div><b>42 h</b><span>réserve de marche</span></div>
-</div>
 <p class="hint">Faites pivoter la montre à la souris : les aiguilles donnent l'heure réelle.</p>
+<p>Le modèle s'inspire de la Copilote 308G161 Bleu Soleillé Squelette de Pierre Lannier.</p>
 ${subsList}`,
       },
       {
-        id: 'mouvement', nav: 'Le mouvement', flip: 0, explode: 0, speed: 1,
-        cam: { pos: [-10, 70, 40], target: [-5, 1.5, 1.5] },
-        show: { case: 0, bracelet: 0, dial: 0, auto: 1 },
-        labels: ['rotor', 'balance', 'cock', 'ratchet', 'trainBridge', 'crown'],
+        id: 'mouvement', nav: 'Le mouvement', flip: 0, explode: 1, speed: 1,
+        cam: { pos: [84, 40, 94], target: [-1, 4.5, 0] },
+        show: { case: 0, bracelet: 0, dial: 1, auto: 1 },
+        labels: 'all', tags: false, axes: true,
+        // depuis « La montre » : on retourne d'abord le mouvement assemblé, puis on l'éclate
+        via: {
+          from: 'montre', explode: 0,
+          cam: { pos: [-10, 70, 40], target: [-5, 1.5, 1.5] },
+          show: { case: 0, bracelet: 0, dial: 0, auto: 1 },
+        },
         html: `
 <h2>Le mouvement Seagull TY2809</h2>
-<p>Côté fond apparaissent les ponts sablés aux vis bleuies, le balancier doré sous son coq et la masse oscillante squelettée. Ce mouvement automatique de Tianjin Seagull est ajouré : on voit son fonctionnement des deux côtés.</p>
+<p>Ce mouvement automatique de Seagull est ajouré : on voit son fonctionnement des deux côtés. Côté fond apparaissent les ponts sablés aux vis bleuies, le balancier doré sous son coq et la masse oscillante squelettée.</p>
 <div class="specs">
   <div><b>30,95 mm</b><span>diamètre</span></div>
   <div><b>4,7 mm</b><span>épaisseur</span></div>
   <div><b>21 rubis</b><span>pivots et palettes</span></div>
   <div><b>3 Hz</b><span>6 « tic » par seconde</span></div>
-</div>`,
-      },
-      {
-        id: 'eclate', nav: 'Vue éclatée', flip: 0, explode: 1, speed: 1,
-        cam: { pos: [84, 40, 94], target: [-1, 4.5, 0] },
-        show: { case: 0, bracelet: 0, dial: 1, auto: 1 },
-        labels: 'all', axes: true,
-        html: `
-<h2>Vue éclatée</h2>
+</div>
 <p>De haut en bas : la masse oscillante et son pont, le coq et les ponts, le spiral et le balancier, l'ancre, les roues du rouage et le barillet, la platine, puis côté cadran la minuterie, le cadran et les aiguilles.</p>
 <p>Les pointillés matérialisent les axes : chaque roue pivote entre la platine et un pont, dans des rubis qui réduisent le frottement.</p>
 <p class="hint">Réglez l'écartement avec le curseur « Éclaté ». Survolez une pièce pour la nommer, cliquez pour en savoir plus : le mécanisme continue de tourner pendant l'éclatement.</p>`,
@@ -89,7 +84,7 @@ ${subsList}`,
         html: `
 <h2><span class="n">①</span> Le barillet</h2>
 <p class="lede">La source d'énergie</p>
-<p>Un ressort spiral en acier, le <strong>ressort moteur</strong>, est enroulé dans un tambour appelé <strong>barillet</strong>. Remonter la montre revient à comprimer ce ressort, soit avec la couronne, soit avec une masse oscillante dans une montre automatique. En se détendant, il fait tourner le barillet avec un couple à peu près constant.</p>
+<p>Un ressort spiral en acier, le <strong>ressort moteur</strong>, est enroulé dans un tambour appelé <strong>barillet</strong>. Remonter la montre revient à comprimer ce ressort, soit avec la couronne, soit avec une masse oscillante dans une montre automatique. En se détendant, il fait tourner le barillet avec un couple quasiment constant.</p>
 <p class="hint">Tournez la couronne : glissez dessus de bas en haut, utilisez la molette, ou maintenez « Remonter ». Le ressort s'enroule serré autour de l'arbre.</p>
 <div class="live">
   <div><b data-live="reserve">—</b><span>réserve de marche</span></div>
@@ -97,8 +92,7 @@ ${subsList}`,
   <div><b data-live="energy">—</b><span>énergie stockée</span></div>
   <div><b data-live="crown">—</b><span>tours de couronne</span></div>
 </div>
-<p>Le <strong>cliquet</strong> saute de dent en dent (le « clic-clic ») et empêche le rochet de revenir en arrière. À pleine charge, une bride glissante laisse le ressort patiner dans le tambour : on ne peut plus remonter.</p>
-<p>La réserve de marche est typiquement de 40 à 80 heures : 42 h ici.</p>`,
+<p>Le <strong>cliquet</strong> saute de dent en dent (le « clic-clic ») et empêche le rochet de revenir en arrière. À pleine charge, une bride glissante laisse le ressort patiner dans le tambour : on ne peut plus remonter.</p>`,
       },
       {
         id: 'rouage', sub: 'rouage', nav: 'Transmission', flip: 0, explode: 0, speed: 60,
@@ -117,8 +111,9 @@ ${subsList}`,
   <div class="row"><b>Roue de secondes</b><em>1 tour / min</em><small>72 dents → pignon d'échappement 6 ailes : × 12</small><div class="bar"><i style="width:76%"></i></div></div>
   <div class="row"><b>Roue d'échappement</b><em>1 tour / 5 s</em><small>12 tours par minute, 5 400 fois plus vite que le barillet</small><div class="bar"><i style="width:100%"></i></div></div>
 </div>
+<p class="hint">Passez en ×3600 pour voir tourner le barillet lui-même.</p>
 <p>Le barillet fait environ un tour toutes les 7 à 8 heures, alors que la roue d'échappement en fait plusieurs par minute. Si rien ne la freinait, cette chaîne se dérouerait en quelques secondes.</p>
-<p class="hint">Passez en ×3600 pour voir tourner le barillet lui-même.</p>`,
+<div class="ctl"><button class="btn primary" id="anchor-btn">Retirer l'ancre</button><span id="anchor-msg"></span></div>`,
       },
       {
         id: 'echappement', sub: 'echappement', nav: 'Échappement', flip: 0, explode: 0, speed: 0.025,
@@ -139,7 +134,6 @@ ${subsList}`,
   <li>il découpe l'énergie du ressort en paquets discrets</li>
   <li>à chaque libération, la dent de la roue glisse sur le plan incliné d'une palette et rend une petite <strong>impulsion</strong> à l'oscillateur, ce qui compense ses pertes par frottement.</li>
 </ul>
-<div class="ctl"><button class="btn primary" id="anchor-btn">Retirer l'ancre</button><span id="anchor-msg"></span></div>
 <p class="hint">Au ralenti ×1/40, suivez les phases affichées en haut de la vue. Activez le son pour entendre le tic-tac.</p>`,
       },
       {
@@ -169,7 +163,7 @@ ${subsList}`,
 <p class="hint">Déplacez la raquette puis passez en ×3600 : l'écart avec l'heure exacte s'accumule à vue d'œil. L'amplitude baisse aussi quand le ressort se détend.</p>`,
       },
       {
-        id: 'minuterie', sub: 'minuterie', nav: 'Minuterie', flip: 1, explode: 0, speed: 60,
+        id: 'minuterie', sub: 'minuterie', nav: 'Minuterie', flip: 1, explode: 0, speed: 1,
         cam: { pos: [-11.5, 27, 21], target: [0.6, 2.2, -0.6] },
         show: { case: 0, bracelet: 0, dial: 0, auto: 0 },
         focus: ['cannon', 'minuteWheel', 'hourWheel', 'hourHand', 'minuteHand', 'secondsHand', 'center', 'fourth'], op: { plate: 0.32, center: 0.4, fourth: 0.4 },

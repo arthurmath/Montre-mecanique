@@ -41,6 +41,7 @@
       const palFoot = W.add(W.add(L.PAL, L.uEP, -1.6), perpU, 3.4);
       const autoFeet = [95, 190, 20].map(a => W.dir(a * deg).map(v => v * 13.6));
       const toRim = (c, r = 13.3) => { const k = r / Math.hypot(c[0], c[1]); return [c[0] * k, c[1] * k]; };
+      const far = W.add(L.BAL, L.uEP, 5.6);          // ancrage de la potence du balancier dans la jante
       const D = G.sdf, rIn = 12.45;                  // la jante dépasse à peine du bord intérieur du cadran (12,75)
       const solids = [
         D.ring([0, 0], rIn, L.R + 0.5),
@@ -54,6 +55,10 @@
         // rayon 3 h : centre → échappement → pied du pont d'ancre → coq et pont de rouage
         D.seg(L.C, L.ESC, 0.5, 0.42), D.seg(L.ESC, palFoot, 0.4), D.seg(palFoot, L.COCKFOOT, 0.42, 0.5),
         D.seg(palFoot, L.F2, 0.42), D.seg(L.F2, autoFeet[2], 0.45, 0.55),
+        // potence, en travers de l'ouverture du balancier : échappement → ancre → balancier → jante,
+        // renflée autour de chaque rubis et plus fine entre deux, comme le rayon 7 h
+        D.disc(L.PAL, 0.95), D.disc(L.BAL, 1.0),
+        D.seg(L.ESC, L.PAL, 0.42), D.seg(L.PAL, L.BAL, 0.42), D.seg(L.BAL, far, 0.42, 0.6),
         // barillet : tenu par trois bras (centre via la minuterie, pieds de son pont)
         D.seg(L.C, L.MW, 0.45), D.seg(L.MW, B, 0.42, 0.5), D.seg(B, F3, 0.5, 0.55), D.seg(B, F5, 0.5, 0.5),
         D.seg(F5, toRim(F5), 0.5, 0.6), D.seg(F4, toRim(F4), 0.45, 0.6),
@@ -70,16 +75,13 @@
       for (const s of G.sdfShapes(field, L.R + 0.2, 0.05)) {
         p.add(mesh(G.extrude(s, H.plate[0], H.plate[1], { bevel: 0.1, bevelSeg: 2, curveSeg: 1 }), [M.plate, M.plateEdge]));
       }
-      // potence côté cadran, en travers de l'ouverture du balancier : elle porte les rubis inférieurs
-      // de la roue d'échappement, de l'ancre et du balancier, et les goupilles de limitation
-      const far = W.add(L.BAL, L.uEP, 5.6);
-      p.add(G.bridge([[[...L.ESC, 0.7], [...far, 0.78]]], -1.4, -1.0, { bevel: 0.07 }));
+      // rubis inférieurs, côté cadran
       for (const c of [L.C, L.THIRD, L.ESC, L.PAL, L.BAL, L.BAR]) p.add(G.jewel(c, -1.4, 0.27, -1));
       p.add(G.screw(far, -1.4, 0.5, -1));
-      // goupilles de limitation de l'ancre, plantées dans la potence
+      // goupilles de limitation de l'ancre, plantées dans le renflement de la potence autour de son rubis
       const beta = Math.atan2(L.uEP[1], L.uEP[0]);
       for (const sgn of [1, -1]) {
-        const loc = [1.5, sgn * (0.3 + 1.5 * Math.sin(L.alphaMax))];
+        const loc = [1.05, sgn * (0.3 + 1.05 * Math.sin(L.alphaMax))];
         const w = W.add(L.PAL, [loc[0] * Math.cos(beta) - loc[1] * Math.sin(beta), loc[0] * Math.sin(beta) + loc[1] * Math.cos(beta)]);
         p.add(at(G.cyl(0.11, -1.0, 1.12, M.steel, 12), w));
       }

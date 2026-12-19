@@ -82,6 +82,7 @@
       p.setAttribute('aria-label', paused ? 'Reprendre' : 'Pause');
     }
     setExplodeUI(v) { $('#explode').value = String(v); }
+    setLabelsUI(on) { const b = $('#t-labels'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }
 
     readouts() {
       const s = this.A.sim;

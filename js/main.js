@@ -133,7 +133,7 @@
       return o;
     }
     function refreshTargets() {
-      const c = chapters[A.ci];
+      const c = view;
       for (const p of parts) {
         p.opT = targetOpacity(p, c);
         p.liftT = (c.lift && c.lift[p.id]) || 0;
@@ -141,7 +141,23 @@
       }
     }
     let tw = null, groundT = -46;
+    let view = null;                                  // vue affichée : le chapitre courant ou son étape intermédiaire (via)
     const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // lance la transition vers une vue ; « next » est la vue à enchaîner ensuite
+    function moveTo(v, { instant = false, next = null, userE = false } = {}) {
+      view = v;
+      refreshTargets();
+      const t1 = new T.Vector3(...v.cam.target), p1 = new T.Vector3(...v.cam.pos);
+      const aspect = stage.clientWidth / Math.max(1, stage.clientHeight);
+      if (aspect < 1.2) p1.sub(t1).multiplyScalar(Math.pow(1.2 / aspect, 0.8)).add(t1);   // écran étroit : on recule
+      if (instant) {
+        for (const p of parts) { p.setOpacity(p.opT); p.lift = p.liftT; }
+        camera.position.copy(p1).sub(t1).multiplyScalar(1.7).add(t1);
+        controls.target.copy(t1);
+        flip.rotation.z = v.flip ? Math.PI : 0;
+      }
+      tw = { t: 0, dur: reduced ? 0.01 : instant ? 2.4 : 1.7, p0: camera.position.clone(), t0: controls.target.clone(), p1, t1, f0: flip.rotation.z, f1: v.flip ? Math.PI : 0, e0: A.explode, e1: v.explode, userE, next };
+    }
     function go(i, instant = false) {
       i = Math.max(0, Math.min(chapters.length - 1, i));
       if (i === A.ci) return;
@@ -150,22 +166,16 @@
       A.ci = i;
       const c = chapters[i];
       ui.renderChapter(i);
-      refreshTargets();
       if (c.speed !== undefined) A.setSpeed(c.speed);
       const labelled = c.labels === 'all' ? parts.filter(p => p.label && p.sub !== 'habillage') : (c.labels || []).map(id => P[id]).filter(Boolean);
       labels.setParts(labelled);
+      labels.enabled = c.tags !== false;              // tags masqués par défaut sur certains chapitres (vue éclatée)
+      ui.setLabelsUI(labels.enabled);
       A.axesOn = !!c.axes;
       groundT = c.flip ? (c.show.bracelet ? -46 : -12) : -24;
-      const t1 = new T.Vector3(...c.cam.target), p1 = new T.Vector3(...c.cam.pos);
-      const aspect = stage.clientWidth / Math.max(1, stage.clientHeight);
-      if (aspect < 1.2) p1.sub(t1).multiplyScalar(Math.pow(1.2 / aspect, 0.8)).add(t1);   // écran étroit : on recule
-      if (instant) {
-        for (const p of parts) { p.setOpacity(p.opT); p.lift = p.liftT; }
-        camera.position.copy(p1).sub(t1).multiplyScalar(1.7).add(t1);
-        controls.target.copy(t1);
-        flip.rotation.z = c.flip ? Math.PI : 0;
-      }
-      tw = { t: 0, dur: reduced ? 0.01 : instant ? 2.4 : 1.7, p0: camera.position.clone(), t0: controls.target.clone(), p1, t1, f0: flip.rotation.z, f1: c.flip ? Math.PI : 0, e0: A.explode, e1: c.explode, userE: false };
+      const via = !instant && !reduced && prev && c.via && c.via.from === prev.id;
+      if (via) moveTo({ ...c, ...c.via }, { next: c });
+      else moveTo(c, { instant });
       if (location.hash.slice(1) !== c.id) {
         try { history.replaceState(null, '', '#' + c.id); } catch (_) { location.hash = c.id; }
       }
@@ -317,7 +327,7 @@
         controls.target.lerpVectors(tw.t0, tw.t1, k);
         flip.rotation.z = W.lerp(tw.f0, tw.f1, k);
         if (!tw.userE) { A.explode = W.lerp(tw.e0, tw.e1, k); ui.setExplodeUI(A.explode); }
-        if (tw.t >= 1) tw = null;
+        if (tw.t >= 1) { const { next, userE } = tw; tw = null; if (next) moveTo(next, { userE }); }
       }
       ground.position.y += (groundT - ground.position.y) * Math.min(1, dt * 3);
 
