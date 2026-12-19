@@ -1,15 +1,49 @@
 /* Chapitres du parcours : texte, cadrage de caméra (coordonnées monde), retournement, écartement,
    pièces mises en avant, vitesse du temps. via : vue intermédiaire traversée en venant du chapitre
    « from », avant la vue finale. flip = 1 : cadran vers le haut ; flip = 0 : côté ponts. */
-(function (W) {
-  'use strict';
-  const L = W.L;
-  // position monde d'un point du plan du mouvement selon le retournement
-  const wp = (c, y, flip) => flip ? [-c[0], -y, -c[1]] : [c[0], y, -c[1]];
-  const plus = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
-  const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+import { L, SUBS } from './core';
+import type { PartId, SubId, Vec2, Vec3 } from './types';
 
-  const loopSVG = `
+type Flag = 0 | 1;
+
+/** Ce que montre la vue 3D : cadrage, retournement, écartement et pièces visibles. */
+export interface View {
+  flip: Flag;
+  /** 0 : assemblé ; 1 : entièrement éclaté. */
+  explode: number;
+  cam: { pos: Vec3; target: Vec3 };
+  show: { case: Flag; bracelet: Flag; dial: Flag; auto: Flag };
+  /** Pièces mises en avant ; les autres prennent l'opacité « ghost ». */
+  focus?: PartId[];
+  ghost?: number;
+  /** Opacités imposées, prioritaires sur « focus ». */
+  op?: Partial<Record<PartId, number>>;
+  /** Levées le long de l'axe (mm). */
+  lift?: Partial<Record<PartId, number>>;
+}
+
+export interface Chapter extends View {
+  id: string;
+  nav: string;
+  sub?: SubId;
+  speed: number;
+  html: string;
+  labels: 'all' | PartId[];
+  /** false : étiquettes masquées à l'arrivée sur le chapitre. */
+  tags?: boolean;
+  /** Axes en pointillés de la vue éclatée. */
+  axes?: boolean;
+  /** Affiche les phases de l'échappement. */
+  phase?: boolean;
+  via?: Partial<View> & { from: string };
+}
+
+// position monde d'un point du plan du mouvement selon le retournement
+const wp = (c: Vec2, y: number, flip: Flag): Vec3 => flip ? [-c[0], -y, -c[1]] : [c[0], y, -c[1]];
+const plus = (a: Vec3, b: Vec3): Vec3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const mid = (a: Vec2, b: Vec2): Vec2 => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+
+const loopSVG = `
 <svg class="loop" viewBox="0 0 360 178" role="img" aria-label="Chaîne : ressort, transmission, échappement et balancier en boucle, rouage vers minuterie et aiguilles">
   <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cfd9f2"/></marker></defs>
   <g stroke="#cfd9f2" stroke-width="1.6" fill="none">
@@ -28,40 +62,40 @@
   </g>
 </svg>`;
 
-  const subsList = `<div class="subs">${['energie', 'rouage', 'echappement', 'balancier', 'minuterie'].map(k => {
-    const s = W.SUBS[k];
-    return `<button data-go="${k}" style="--c:${s.color}"><b>${s.n}</b><span>${s.name}<small>${s.long}</small></span></button>`;
-  }).join('')}</div>`;
+const subsList = `<div class="subs">${(['energie', 'rouage', 'echappement', 'balancier', 'minuterie'] as const).map(k => {
+  const s = SUBS[k];
+  return `<button data-go="${k}" style="--c:${s.color}"><b>${s.n}</b><span>${s.name}<small>${s.long}</small></span></button>`;
+}).join('')}</div>`;
 
-  W.chapters = () => {
-    const ESCmid = mid(L.ESC, L.PAL);
-    const tEsc = wp(ESCmid, 1.0, 0), tBal = wp(L.BAL, 1.9, 0);
-    const tBar = wp([-12.2, 3.0], 1.8, 0);
-    return [
-      {
-        id: 'montre', nav: 'La montre', flip: 1, explode: 0, speed: 1,
-        cam: { pos: [28, 136, 72], target: [0, -10, -1] },
-        show: { case: 1, bracelet: 1, dial: 1, auto: 1 },
-        labels: ['crown', 'dial', 'balance', 'barrel'],
-        html: `
+export function createChapters(): Chapter[] {
+  const ESCmid = mid(L.ESC, L.PAL);
+  const tEsc = wp(ESCmid, 1.0, 0), tBal = wp(L.BAL, 1.9, 0);
+  const tBar = wp([-12.2, 3.0], 1.8, 0);
+  return [
+    {
+      id: 'montre', nav: 'La montre', flip: 1, explode: 0, speed: 1,
+      cam: { pos: [28, 136, 72], target: [0, -10, -1] },
+      show: { case: 1, bracelet: 1, dial: 1, auto: 1 },
+      labels: ['crown', 'dial', 'balance', 'barrel'],
+      html: `
 <h2>Une montre est un oscillateur entretenu</h2>
 <p>Un ressort stocke de l'énergie, un oscillateur bat à fréquence fixe, et un mécanisme distribue cette énergie par petites impulsions régulières. Le tout se décompose en cinq sous-systèmes, que l'on va démonter un par un.</p>
 <p class="hint">Faites pivoter la montre à la souris : les aiguilles donnent l'heure réelle.</p>
 <p>Le modèle s'inspire de la Copilote 308G161 Bleu Soleillé Squelette de Pierre Lannier.</p>
 ${subsList}`,
+    },
+    {
+      id: 'mouvement', nav: 'Le mouvement', flip: 0, explode: 1, speed: 1,
+      cam: { pos: [84, 40, 94], target: [-1, 4.5, 0] },
+      show: { case: 0, bracelet: 0, dial: 1, auto: 1 },
+      labels: 'all', tags: false, axes: true,
+      // depuis « La montre » : on retourne d'abord le mouvement assemblé, puis on l'éclate
+      via: {
+        from: 'montre', explode: 0,
+        cam: { pos: [-10, 70, 40], target: [-5, 1.5, 1.5] },
+        show: { case: 0, bracelet: 0, dial: 0, auto: 1 },
       },
-      {
-        id: 'mouvement', nav: 'Le mouvement', flip: 0, explode: 1, speed: 1,
-        cam: { pos: [84, 40, 94], target: [-1, 4.5, 0] },
-        show: { case: 0, bracelet: 0, dial: 1, auto: 1 },
-        labels: 'all', tags: false, axes: true,
-        // depuis « La montre » : on retourne d'abord le mouvement assemblé, puis on l'éclate
-        via: {
-          from: 'montre', explode: 0,
-          cam: { pos: [-10, 70, 40], target: [-5, 1.5, 1.5] },
-          show: { case: 0, bracelet: 0, dial: 0, auto: 1 },
-        },
-        html: `
+      html: `
 <h2>Le mouvement Seagull TY2809</h2>
 <p>Ce mouvement automatique de Seagull est ajouré : on voit son fonctionnement des deux côtés. Côté fond apparaissent les ponts sablés aux vis bleuies, le balancier doré sous son coq et la masse oscillante squelettée.</p>
 <div class="specs">
@@ -72,15 +106,15 @@ ${subsList}`,
 </div>
 <p>Les pointillés matérialisent les axes : chaque roue pivote entre la platine et un pont, dans des rubis qui réduisent le frottement.</p>
 <p class="hint">Réglez l'écartement avec le curseur « Éclaté ». Survolez une pièce pour la nommer, cliquez pour en savoir plus : le mécanisme continue de tourner pendant l'éclatement.</p>`,
-      },
-      {
-        id: 'energie', sub: 'energie', nav: 'Barillet', flip: 0, explode: 0, speed: 1,
-        cam: { pos: plus(tBar, [-2, 50, 25]), target: tBar },
-        show: { case: 0, bracelet: 0, dial: 0, auto: 0 },
-        focus: ['crown', 'stem', 'windPinion', 'slidingPinion', 'crownWheel', 'ratchet', 'click', 'barrel', 'mainspring', 'arbor'],
-        op: { barrelCover: 0, ratchet: 0.22, center: 0.3 },
-        labels: ['crown', 'stem', 'crownWheel', 'ratchet', 'click', 'mainspring', 'barrel'],
-        html: `
+    },
+    {
+      id: 'energie', sub: 'energie', nav: 'Barillet', flip: 0, explode: 0, speed: 1,
+      cam: { pos: plus(tBar, [-2, 50, 25]), target: tBar },
+      show: { case: 0, bracelet: 0, dial: 0, auto: 0 },
+      focus: ['crown', 'stem', 'windPinion', 'slidingPinion', 'crownWheel', 'ratchet', 'click', 'barrel', 'mainspring', 'arbor'],
+      op: { barrelCover: 0, ratchet: 0.22, center: 0.3 },
+      labels: ['crown', 'stem', 'crownWheel', 'ratchet', 'click', 'mainspring', 'barrel'],
+      html: `
 <h2><span class="n">①</span> Le barillet</h2>
 <p class="lede">La source d'énergie</p>
 <p>Un ressort spiral en acier, le <strong>ressort moteur</strong>, est enroulé dans un tambour appelé <strong>barillet</strong>. Remonter la montre revient à comprimer ce ressort, soit avec la couronne, soit avec une masse oscillante dans une montre automatique. En se détendant, il fait tourner le barillet avec un couple quasiment constant.</p>
@@ -92,14 +126,14 @@ ${subsList}`,
 </div>
 <p>Le <strong>cliquet</strong> saute de dent en dent (le « clic-clic ») et empêche le rochet de revenir en arrière. À pleine charge, une bride glissante laisse le ressort patiner dans le tambour : on ne peut plus remonter.</p>
 <p class="hint">Tournez la couronne : glissez dessus de bas en haut, utilisez la molette, ou maintenez « Remonter ». Le ressort s'enroule serré autour de l'arbre.</p>`,
-      },
-      {
-        id: 'rouage', sub: 'rouage', nav: 'Transmission', flip: 0, explode: 0, speed: 60,
-        cam: { pos: [22, 46, 40], target: [0.4, 1.2, 0.6] },
-        show: { case: 0, bracelet: 0, dial: 0, auto: 0 },
-        focus: ['barrel', 'mainspring', 'barrelCover', 'arbor', 'center', 'third', 'fourth', 'esc'],
-        labels: ['barrel', 'center', 'third', 'fourth', 'esc'],
-        html: `
+    },
+    {
+      id: 'rouage', sub: 'rouage', nav: 'Transmission', flip: 0, explode: 0, speed: 60,
+      cam: { pos: [22, 46, 40], target: [0.4, 1.2, 0.6] },
+      show: { case: 0, bracelet: 0, dial: 0, auto: 0 },
+      focus: ['barrel', 'mainspring', 'barrelCover', 'arbor', 'center', 'third', 'fourth', 'esc'],
+      labels: ['barrel', 'center', 'third', 'fourth', 'esc'],
+      html: `
 <h2><span class="n">②</span> La transmission</h2>
 <p class="lede">Les rouages</p>
 <p>Une série de roues dentées et de pignons, appelée <strong>rouage de finissage</strong>, transmet le mouvement du barillet. Chaque étage multiplie la vitesse et divise le couple.</p>
@@ -113,14 +147,14 @@ ${subsList}`,
 <p class="hint">Passez en ×3600 pour voir tourner le barillet lui-même.</p>
 <p>Le barillet fait environ un tour toutes les 7 à 8 heures, alors que la roue d'échappement en fait plusieurs par minute. Si rien ne la freinait, cette chaîne se dérouerait en quelques secondes.</p>
 <div class="ctl"><button class="btn primary" id="anchor-btn">Retirer l'ancre</button><span id="anchor-msg"></span></div>`,
-      },
-      {
-        id: 'echappement', sub: 'echappement', nav: 'Échappement', flip: 0, explode: 0, speed: 0.025,
-        cam: { pos: plus(tEsc, [-3.5, 18, 8]), target: tEsc },
-        show: { case: 0, bracelet: 0, dial: 0, auto: 0 },
-        focus: ['esc', 'pallet', 'roller'], ghost: 0.03, op: { balance: 0.2, plate: 0.12 },
-        labels: ['esc', 'pallet', 'roller'], phase: true,
-        html: `
+    },
+    {
+      id: 'echappement', sub: 'echappement', nav: 'Échappement', flip: 0, explode: 0, speed: 0.025,
+      cam: { pos: plus(tEsc, [-3.5, 18, 8]), target: tEsc },
+      show: { case: 0, bracelet: 0, dial: 0, auto: 0 },
+      focus: ['esc', 'pallet', 'roller'], ghost: 0.03, op: { balance: 0.2, plate: 0.12 },
+      labels: ['esc', 'pallet', 'roller'], phase: true,
+      html: `
 <h2><span class="n">③</span> L'échappement</h2>
 <p class="lede">Le frein régulé</p>
 <p>C'est l'élément central. L'<strong>échappement à ancre suisse</strong>, le plus répandu, comporte deux pièces :</p>
@@ -134,14 +168,14 @@ ${subsList}`,
   <li>à chaque libération, la dent de la roue glisse sur le plan incliné d'une palette et rend une petite <strong>impulsion</strong> à l'oscillateur, ce qui compense ses pertes par frottement.</li>
 </ul>
 <p class="hint">Au ralenti ×1/40, suivez les phases affichées en haut de la vue. Activez le son pour entendre le tic-tac.</p>`,
-      },
-      {
-        id: 'balancier', sub: 'balancier', nav: 'Balancier', flip: 0, explode: 0, speed: 0.2,
-        cam: { pos: plus(tBal, [-9, 22, 15]), target: tBal },
-        show: { case: 0, bracelet: 0, dial: 0, auto: 0 },
-        focus: ['balance', 'hairspring', 'roller', 'cock', 'pallet'], op: { cock: 0.4, pallet: 0.55 },
-        labels: ['balance', 'hairspring', 'cock', 'roller'],
-        html: `
+    },
+    {
+      id: 'balancier', sub: 'balancier', nav: 'Balancier', flip: 0, explode: 0, speed: 0.2,
+      cam: { pos: plus(tBal, [-9, 22, 15]), target: tBal },
+      show: { case: 0, bracelet: 0, dial: 0, auto: 0 },
+      focus: ['balance', 'hairspring', 'roller', 'cock', 'pallet'], op: { cock: 0.4, pallet: 0.55 },
+      labels: ['balance', 'hairspring', 'cock', 'roller'],
+      html: `
 <h2><span class="n">④</span> Le balancier-spiral</h2>
 <p class="lede">La référence de temps</p>
 <p>Un anneau lesté, le <strong>balancier</strong>, est relié à un ressort <strong>spiral</strong> très fin. C'est un oscillateur de torsion classique. Une fréquence courante est 28 800 alternances par heure, soit 4 Hz ; le TY2809 bat à 21 600 alternances par heure, soit 3 Hz.</p>
@@ -160,14 +194,14 @@ ${subsList}`,
   <div><b data-live="amp">—</b><span>amplitude</span></div>
 </div>
 <p class="hint">Déplacez la raquette puis passez en ×3600 : l'écart avec l'heure exacte s'accumule à vue d'œil. L'amplitude baisse aussi quand le ressort se détend.</p>`,
-      },
-      {
-        id: 'minuterie', sub: 'minuterie', nav: 'Minuterie', flip: 1, explode: 0, speed: 1,
-        cam: { pos: [-11.5, 27, 21], target: [0.6, 2.2, -0.6] },
-        show: { case: 0, bracelet: 0, dial: 0, auto: 0 },
-        focus: ['cannon', 'minuteWheel', 'hourWheel', 'hourHand', 'minuteHand', 'secondsHand', 'center', 'fourth'], op: { plate: 0.32, center: 0.4, fourth: 0.4 },
-        labels: ['cannon', 'minuteWheel', 'hourWheel', 'hourHand', 'minuteHand', 'secondsHand'],
-        html: `
+    },
+    {
+      id: 'minuterie', sub: 'minuterie', nav: 'Minuterie', flip: 1, explode: 0, speed: 1,
+      cam: { pos: [-11.5, 27, 21], target: [0.6, 2.2, -0.6] },
+      show: { case: 0, bracelet: 0, dial: 0, auto: 0 },
+      focus: ['cannon', 'minuteWheel', 'hourWheel', 'hourHand', 'minuteHand', 'secondsHand', 'center', 'fourth'], op: { plate: 0.32, center: 0.4, fourth: 0.4 },
+      labels: ['cannon', 'minuteWheel', 'hourWheel', 'hourHand', 'minuteHand', 'secondsHand'],
+      html: `
 <h2><span class="n">⑤</span> La minuterie</h2>
 <p class="lede">L'affichage</p>
 <p>Le rouage tourne à une vitesse fixée par l'échappement. Il suffit alors de choisir les rapports d'engrenage pour qu'un axe fasse un tour par heure : c'est l'aiguille des minutes. Un petit train de démultiplication, la <strong>minuterie</strong>, réduit ensuite ce mouvement par 12 pour l'aiguille des heures.</p>
@@ -177,13 +211,13 @@ ${subsList}`,
   <div class="row"><b>Total</b><em>÷ 12</em><small>1 tour par heure devient 1 tour en 12 heures</small></div>
 </div>
 <p>Au centre, trois axes concentriques : la trotteuse sur l'axe de la roue de secondes, les minutes sur la chaussée, les heures sur la roue des heures. La chaussée est montée à frottement sur la roue de centre : c'est ce qui permet de mettre la montre à l'heure sans bloquer le rouage.</p>`,
-      },
-      {
-        id: 'synthese', nav: 'Synthèse', flip: 1, explode: 0, speed: 1,
-        cam: { pos: [-38, 128, 92], target: [0, -8, 3] },
-        show: { case: 1, bracelet: 1, dial: 1, auto: 1 },
-        labels: [],
-        html: `
+    },
+    {
+      id: 'synthese', nav: 'Synthèse', flip: 1, explode: 0, speed: 1,
+      cam: { pos: [-38, 128, 92], target: [0, -8, 3] },
+      show: { case: 1, bracelet: 1, dial: 1, auto: 1 },
+      labels: [],
+      html: `
 <h2>Tout s'enchaîne</h2>
 ${loopSVG}
 <ul>
@@ -194,8 +228,6 @@ ${loopSVG}
   <li><strong>Minuterie</strong> : elle divise par 12 le tour d'heure de la roue de centre.</li>
 </ul>
 <p class="hint">Remontez à fond puis passez en ×3600 : les 42 heures de réserve défilent en 42 secondes, jusqu'à l'arrêt du balancier.</p>`,
-      },
-    ];
-  };
-  W.wp = wp;
-})(window.W);
+    },
+  ];
+}

@@ -8,13 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css">
-<script type="importmap">
-{ "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
-} }
-</script>
+<link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
 <div id="app">
@@ -80,25 +74,6 @@
   </aside>
 </div>
 
-<script type="module">
-  import * as THREE from 'three';
-  import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-  import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-  import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-  import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-  window.THREE = Object.assign({}, THREE, { OrbitControls, RoomEnvironment, RoundedBoxGeometry, mergeGeometries });
-</script>
-<script defer src="js/core.js"></script>
-<script defer src="js/materials.js"></script>
-<script defer src="js/geometry.js"></script>
-<script defer src="js/springs.js"></script>
-<script defer src="js/movement.js"></script>
-<script defer src="js/watch.js"></script>
-<script defer src="js/sim.js"></script>
-<script defer src="js/audio.js"></script>
-<script defer src="js/chapters.js"></script>
-<script defer src="js/labels.js"></script>
-<script defer src="js/ui.js"></script>
-<script defer src="js/main.js"></script>
+<script type="module" src="/src/main.ts"></script>
 </body>
 </html>

@@ -8,10 +8,10 @@
   <img src="docs/demo.webp" width="860" alt="La montre se retourne, son boîtier s'efface, puis le mouvement s'éclate pièce par pièce le long de son axe">
 </a>
 
-### [▶ Ouvrir la démo](https://montre-mecanique.vercel.app)
+### [▶ Ouvrir l'application](https://montre-mecanique.vercel.app)
 
 ![Three.js](https://img.shields.io/badge/Three.js-0.187-0b1d44?logo=threedotjs&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-no_framework-f2c14e?logo=javascript&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-no_framework-3178c6?logo=typescript&logoColor=white)
 ![Build](https://img.shields.io/badge/Build-web-3fd6c2)
 
 <sub>🇬🇧 An interactive 3D teardown of an automatic watch: wind it, explode it, slow it down to see the escapement work. Interface in French.</sub>
@@ -22,9 +22,9 @@
 
 Comment un ressort enroulé dans un tambour d'à peine plus d'un centimètre peut-il donner l'heure pendant 42 heures ? Ce site répond en huit chapitres, avec une montre de **38 pièces** que l'on peut faire tourner, éclater, ralentir, accélérer et dérégler.
 
-**Aucun fichier 3D dans ce dépôt.** Chaque dent, chaque pont, chaque spire du ressort est calculée en JavaScript au chargement de la page.
+**Aucun fichier 3D dans ce dépôt.** Chaque dent, chaque pont, chaque spire du ressort est calculée en TypeScript au chargement de la page.
 
-## Au cœur du tic-tac
+## Au cœur du mouvement
 
 <img src="docs/echappement.webp" width="800" alt="Échappement à ancre suisse au ralenti : la roue avance d'une demi-dent à chaque bascule de l'ancre">
 
@@ -78,29 +78,31 @@ flowchart LR
 
 | Fichier | Rôle |
 |---|---|
-| [`js/core.js`](js/core.js) | Cotes du mouvement, nombres de dents, registre des pièces |
-| [`js/geometry.js`](js/geometry.js) | Engrenages, ponts, vis, rubis |
-| [`js/springs.js`](js/springs.js) | Ressort moteur et spiral déformables |
-| [`js/movement.js`](js/movement.js) | Assemblage du mouvement |
-| [`js/watch.js`](js/watch.js) | Boîtier, cadran, verre et bracelet |
-| [`js/materials.js`](js/materials.js) | Matières et textures |
-| [`js/sim.js`](js/sim.js) | Simulation : balancier, ancre, rouage, réserve de marche |
-| [`js/audio.js`](js/audio.js) | Sons synthétisés avec Web Audio |
-| [`js/chapters.js`](js/chapters.js) | Textes et cadrages des chapitres |
-| [`js/labels.js`](js/labels.js), [`js/ui.js`](js/ui.js) | Étiquettes, commandes et lectures en direct |
-| [`js/main.js`](js/main.js) | Rendu, caméra, interactions et boucle principale |
+| [`src/core.ts`](src/core.ts) | Cotes du mouvement, nombres de dents, registre des pièces |
+| [`src/geometry.ts`](src/geometry.ts) | Engrenages, ponts, vis, rubis |
+| [`src/springs.ts`](src/springs.ts) | Ressort moteur et spiral déformables |
+| [`src/movement.ts`](src/movement.ts) | Assemblage du mouvement |
+| [`src/watch.ts`](src/watch.ts) | Boîtier, cadran, verre et bracelet |
+| [`src/materials.ts`](src/materials.ts) | Matières et textures |
+| [`src/sim.ts`](src/sim.ts) | Simulation : balancier, ancre, rouage, réserve de marche |
+| [`src/audio.ts`](src/audio.ts) | Sons synthétisés avec Web Audio |
+| [`src/chapters.ts`](src/chapters.ts) | Textes et cadrages des chapitres |
+| [`src/labels.ts`](src/labels.ts), [`src/ui.ts`](src/ui.ts) | Étiquettes, commandes et lectures en direct |
+| [`src/app.ts`](src/app.ts), [`src/types.ts`](src/types.ts), [`src/dom.ts`](src/dom.ts) | Types partagés et accès au DOM |
+| [`src/main.ts`](src/main.ts) | Rendu, caméra, interactions et boucle principale |
 
 ## Lancer en local
 
-Rien à installer ni à compiler, il suffit d'un serveur de fichiers :
+Il faut [Node.js](https://nodejs.org) 22 ou plus récent :
 
 ```bash
 git clone https://github.com/arthurmath/montre-mecanique.git
 cd montre-mecanique
-python3 -m http.server 8123
+npm install
+npm run dev
 ```
 
-Ouvrez ensuite <http://localhost:8123>. Three.js et la police viennent d'un CDN : il faut donc une connexion internet.
+Ouvrez ensuite <http://localhost:5173>. `npm run build` vérifie les types puis génère le site dans `dist/`, et `npm run typecheck` vérifie seulement les types. La police vient de Google Fonts : sans connexion internet, une police du système la remplace.
 
 **Raccourcis :** <kbd>←</kbd> <kbd>→</kbd> pour changer de chapitre, <kbd>Échap</kbd> pour fermer une fiche. Chaque chapitre a son adresse, par exemple [`#echappement`](https://montre-mecanique.vercel.app/#echappement).
 
