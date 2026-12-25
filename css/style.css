@@ -223,8 +223,8 @@ input[type=range] { accent-color: var(--gold); width: 130px; height: 28px; }
 /* ---------- Écrans étroits ---------- */
 @media (max-width: 860px) {
   body { overflow: auto; }
-  #app { grid-template-columns: minmax(0, 1fr); grid-template-rows: 62vh auto; grid-template-areas: "stage" "panel"; height: auto; min-height: 100%; }
-  #stage { height: 62vh; }
+  #app { grid-template-columns: minmax(0, 1fr); grid-template-rows: 72vh auto; grid-template-areas: "stage" "panel"; height: auto; min-height: 100%; }
+  #stage { height: 72vh; }
   #panel { border-right: 0; border-top: 1px solid var(--line); }
   #chapter { overflow: visible; }
   #head h1 { font-size: 24px; }
@@ -238,7 +238,10 @@ input[type=range] { accent-color: var(--gold); width: 130px; height: 28px; }
   #r-time { font-size: 18px; }
   #phase { top: 66px; font-size: 13px; }
   #phase span { padding: 3px 7px; }
-  .lbl { font-size: 13px; padding: 2px 7px; }
+  /* pas de tags sur mobile. visibility et non display : labels.ts mesure les étiquettes une seule fois,
+     et une mesure nulle resterait fausse au retour sur écran large */
+  #labels, #leaders { visibility: hidden; }
+  #t-labels { display: none; }
 }
 @media (max-width: 520px) {
   .toggles .btn { padding: 6px 8px; }
