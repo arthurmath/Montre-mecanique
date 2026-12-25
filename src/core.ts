@@ -102,7 +102,7 @@ const windRatio = Z.windPinion / Z.ratchet;      // tours d'arbre par tour de co
 const reserveH = 42;                             // réserve de marche annoncée
 const barrelH = 7.5;                             // période du barillet (h)
 const Nwind = reserveH / barrelH;                // tours de barillet sur toute la réserve (5,6)
-const crownX = -20.4;                            // face intérieure de la couronne
+const crownX = -20.9;                            // face intérieure de la couronne
 const S = 3.8;                                   // pas d'écartement de la vue éclatée (mm)
 
 // Cliquet : bec au contact du rochet, pivot, angle du contact autour du barillet
